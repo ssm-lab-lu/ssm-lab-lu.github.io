@@ -9,35 +9,21 @@ const labels = {
   recognition: "Recognition",
   publication: "Publication",
 };
-const highlights = [
-  { value: "$119,758", label: "Maximum CFI contribution listed for SSM infrastructure" },
-  { value: "2026", label: "NSERC Discovery Development Grant" },
-  { value: "2019", label: "Top 2% cited scientists in Mining Engineering, since" },
-];
 ---
 
 <BaseLayout title="Achievements">
   <section class="page-hero" style="background-image:url('/images/campus-fall.jpg')">
     <div class="wrap page-hero-copy">
-      <p class="kicker" style="color:#ffbe32;">Achievements</p>
       <h1>Grants, awards, and published work</h1>
       <p>Public funding, recognition, and a student paper from the Smart and Sustainable Mining team.</p>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
-      <div class="highlight-grid">
-        {highlights.map((item) => (
-          <article class="highlight-card">
-            <p class="highlight-value">{item.value}</p>
-            <p>{item.label}</p>
-          </article>
-        ))}
-      </div>
       <ol class="achievement-timeline">
         {achievements.map((item) => (
           <li>
-            <p class="kicker">{labels[item.data.kind]}{item.data.year ? ` · ${item.data.year}` : ""}</p>
+            <p class="kicker">{labels[item.data.kind]}{item.data.year ? `, ${item.data.year}` : ""}</p>
             <h2>{item.data.title}</h2>
             <p>{item.body}</p>
             <p><a href={item.data.sourceUrl}>{item.data.sourceLabel}</a></p>

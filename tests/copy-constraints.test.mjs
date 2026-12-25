@@ -45,3 +45,11 @@ test("site brand uses a hyphen and keeps the lab name", () => {
   assert.match(layout, /SSM - Smart and Sustainable Mining Lab/);
   assert.equal(layout.includes("SSM Lab:"), false);
 });
+
+test("public site copy does not use middle-dot separators", () => {
+  const files = walk(resolve(root, "src")).filter((path) =>
+    /\.(md|json|astro|ts|css)$/.test(path),
+  );
+  const text = files.map((path) => readFileSync(path, "utf8")).join("\n");
+  assert.equal(text.includes("·"), false, "middle-dot separator found in site source");
+});

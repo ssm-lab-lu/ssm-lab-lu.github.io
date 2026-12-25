@@ -17,7 +17,6 @@ const labels = {
 <BaseLayout title="Publications">
   <section class="page-hero" style="background-image:url('/images/cliff-fielding.jpg')">
     <div class="wrap page-hero-copy">
-      <p class="kicker" style="color:#ffbe32;">Publications</p>
       <h1>Papers and abstracts</h1>
       <p>Faculty-page papers from 2024 onward, plus current under-review items and the BEV conference abstract. Status follows the cited public source. Full lists are on the <a href="https://laurentian.ca/academics/faculty-directory/ebakhtavar">Bakhtavar</a> and <a href="https://laurentian.ca/academics/faculty-directory/ebenawuah">Ben-Awuah</a> Laurentian pages, and on <a href="https://scholar.google.ca/citations?hl=en&user=7wepIpIAAAAJ">Google Scholar</a>.</p>
     </div>
@@ -31,7 +30,9 @@ const labels = {
             {publications.filter((item) => item.data.year === year).map((item) => (
               <article class="pub-item">
                 <div>
-                  <span class={`status ${item.data.status}`}>{labels[item.data.status]}</span>
+                  {item.data.status !== "published" && (
+                    <span class={`status ${item.data.status}`}>{labels[item.data.status]}</span>
+                  )}
                   <p class="muted">{item.data.year}</p>
                 </div>
                 <div>

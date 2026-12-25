@@ -52,9 +52,7 @@ img { max-width: 100%; display: block; }
   color: var(--blue);
   text-decoration: none;
   font-weight: 700;
-  font-size: 0.82rem;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
+  font-size: 0.95rem;
   padding: 0.7rem 0.95rem;
 }
 nav { background: var(--blue); border-top: 4px solid var(--gold); }
@@ -107,9 +105,8 @@ nav a[aria-current="page"] { color: var(--gold); }
 }
 .tile-copy h1 {
   margin: 0;
-  font-size: clamp(2rem, 4vw, 3.1rem);
-  line-height: 0.98;
-  text-transform: uppercase;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.05;
 }
 .tile-copy span { display: block; margin-top: 0.7rem; font-size: 1rem; }
 .tile-label {
@@ -183,34 +180,19 @@ nav a[aria-current="page"] { color: var(--gold); }
 .achievement-strip h3 { font-size: 1.05rem; margin: 0.3rem 0 0.5rem; }
 .achievement-strip-text article { background: white; }
 
-.highlight-grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1rem;
-  margin-bottom: 2rem;
-}
-.highlight-card {
-  background: var(--blue);
-  color: white;
-  padding: 1.2rem 1.15rem 1.25rem;
-  border-top: 4px solid var(--gold);
-}
-.highlight-value {
-  margin: 0 0 0.35rem;
-  font-size: 1.8rem;
-  font-weight: 800;
-  color: var(--gold);
-}
-.highlight-card p:last-child { margin: 0; }
-
 .achievement-timeline {
   list-style: none;
   margin: 0;
   padding: 0;
-  border-left: 3px solid var(--gold);
 }
 .achievement-timeline li {
-  padding: 0 0 1.6rem 1.3rem;
+  padding: 0 0 1.6rem;
+  border-bottom: 1px solid var(--line);
+  margin-bottom: 1.4rem;
+}
+.achievement-timeline li:last-child {
+  border-bottom: 0;
+  margin-bottom: 0;
 }
 .achievement-timeline h2 { margin: 0.25rem 0 0.5rem; font-size: 1.35rem; }
 
@@ -286,7 +268,7 @@ nav a[aria-current="page"] { color: var(--gold); }
   }
   .tile-hero { grid-column: span 2; grid-row: span 1; }
   .tile-wide { grid-column: span 2; }
-  .intro-grid, .split, .contact-layout, .project-feature, .pub-item, .news-item, .achievement-strip, .people-grid, .highlight-grid {
+  .intro-grid, .split, .contact-layout, .project-feature, .pub-item, .news-item, .achievement-strip, .people-grid {
     grid-template-columns: 1fr;
   }
   .header-inner { flex-direction: column; align-items: flex-start; }
