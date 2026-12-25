@@ -1,0 +1,45 @@
+---
+interface Props {
+  name: string;
+  role: string;
+  affiliation?: string;
+  email?: string;
+  photo?: string;
+  scholar?: string;
+  profile?: string;
+  orcid?: string;
+  bio: string;
+}
+
+const { name, role, affiliation, email, photo, scholar, profile, orcid, bio } = Astro.props;
+const parts = name.split(" ").filter(Boolean);
+const initials = `${parts[0]?.[0] ?? ""}${parts.at(-1)?.[0] ?? ""}`;
+---
+
+<article class="person-card">
+  <div class="avatar-wrap">
+    <div class="avatar-initials" aria-hidden="true">{initials}</div>
+    {
+      photo && (
+        <img
+          class="avatar"
+          src={photo}
+          alt={`Portrait of ${name}`}
+          onerror="this.remove()"
+        />
+      )
+    }
+  </div>
+  <div class="person-body">
+    <p class="kicker">{role}</p>
+    <h3>{name}</h3>
+    {affiliation && <p class="muted">{affiliation}</p>}
+    <p>{bio}</p>
+    <p class="meta-links">
+      {email && <a href={`mailto:${email}`}>{email}</a>}
+      {profile && <a href={profile}>Laurentian profile</a>}
+      {scholar && <a href={scholar}>Google Scholar</a>}
+      {orcid && <a href={orcid}>ORCID</a>}
+    </p>
+  </div>
+</article>

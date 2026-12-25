@@ -1,0 +1,57 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PersonCard from "../components/PersonCard.astro";
+
+const people = (await getCollection("people")).sort((a, b) => a.data.order - b.data.order);
+const leads = people.filter((person) => person.data.group === "leads");
+const researchers = people.filter((person) => person.data.group === "researchers");
+---
+
+<BaseLayout title="People">
+  <section class="page-hero" style="background-image:url('/images/parker-building.jpg')">
+    <div class="wrap page-hero-copy">
+      <p class="kicker" style="color:#ffbe32;">People</p>
+      <h1>Research team</h1>
+      <p>Research leads and graduate researchers working from Laurentian University in Sudbury.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <h2>Research leads</h2>
+      <div class="people-grid">
+        {leads.map((person) => (
+          <PersonCard
+            name={person.data.name}
+            role={person.data.role}
+            affiliation={person.data.affiliation}
+            email={person.data.email}
+            photo={person.data.photo}
+            scholar={person.data.scholar}
+            profile={person.data.profile}
+            orcid={person.data.orcid}
+            bio={person.body ?? ""}
+          />
+        ))}
+      </div>
+      <h2 style="margin-top: 2.5rem;">Graduate researchers</h2>
+      <p class="muted">Student portraits stay unpublished until each researcher agrees.</p>
+      <div class="people-grid">
+        {researchers.map((person) => (
+          <PersonCard
+            name={person.data.name}
+            role={person.data.role}
+            affiliation={person.data.affiliation}
+            email={person.data.email}
+            photo={person.data.photo}
+            scholar={person.data.scholar}
+            profile={person.data.profile}
+            orcid={person.data.orcid}
+            bio={person.body ?? ""}
+          />
+        ))}
+      </div>
+      <p style="margin-top:2rem;">Laurentian’s School of Engineering and Computer Science lists Maremi, Ben-Awuah and Bakhtavar under <a href="https://laurentian.ca/academics/schools/engineering-and-computer-science/research">Mine Planning, Optimization and Digital Mining</a>.</p>
+    </div>
+  </section>
+</BaseLayout>

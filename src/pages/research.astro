@@ -1,0 +1,35 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
+---
+
+<BaseLayout title="Research">
+  <section class="page-hero" style="background-image:url('/images/nickel-rim.jpg')">
+    <div class="wrap page-hero-copy">
+      <p class="kicker" style="color:#ffbe32;">Research</p>
+      <h1>Projects and programs</h1>
+      <p>The team's work runs from mine planning and operational intelligence to mine electrification safety and critical-mineral supply chains.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      {projects.map((project) => (
+        <article class="project-feature">
+          {project.data.image && <img src={project.data.image} alt="" />}
+          <div class="project-copy">
+            <p class="kicker">{project.data.theme}</p>
+            <h2>{project.data.title}</h2>
+            <p><strong>Lead:</strong> {project.data.lead}</p>
+            <p><span class="status">{project.data.status}</span></p>
+            <p><strong>Problem:</strong> {project.data.problem}</p>
+            <p><strong>Goal:</strong> {project.data.goal}</p>
+            <p><strong>Output:</strong> {project.data.output}</p>
+            <p>{project.body}</p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,73 @@
+---
+import "../styles/global.css";
+
+interface Props {
+  title: string;
+  description?: string;
+}
+
+const { title, description = "Smart and Sustainable Mining Lab at Laurentian University" } = Astro.props;
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/research", label: "Research" },
+  { href: "/people", label: "People" },
+  { href: "/achievements", label: "Achievements" },
+  { href: "/publications", label: "Publications" },
+  { href: "/news", label: "News" },
+  { href: "/contact", label: "Contact" },
+];
+const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content={description} />
+    <title>{title} · Smart and Sustainable Mining Lab</title>
+    <link rel="icon" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  </head>
+  <body>
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href="/">
+          <strong>SSM — Smart and Sustainable Mining Lab</strong>
+          <small>Laurentian University · Sudbury, Ontario</small>
+        </a>
+        <a class="header-contact" href="/contact">Contact the lab</a>
+      </div>
+      <nav aria-label="Primary">
+        <div class="wrap nav-inner">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </div>
+      </nav>
+    </header>
+    <main id="content">
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <p>Smart and Sustainable Mining Lab · Laurentian University · 935 Ramsey Lake Road, Sudbury</p>
+        <p>Review draft. Public launch waits for Prof. Ezzeddin Bakhtavar's review.</p>
+        <p class="credits">
+          Campus photographs: Laurentian University.
+          Cliff Fielding Building, Parker Building, Ramsey Lake, and Superstack photographs: Wikimedia Commons contributors.
+          Nickel Rim South Mine photograph: P199, CC BY-SA 3.0.
+          Faculty portraits: Laurentian University faculty directory.
+          Student photographs are withheld until consent is confirmed.
+        </p>
+      </div>
+    </footer>
+  </body>
+</html>

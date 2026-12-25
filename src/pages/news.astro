@@ -1,0 +1,32 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+import { formatDate } from "../utils/formatDate";
+
+const news = (await getCollection("news")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+---
+
+<BaseLayout title="News">
+  <section class="page-hero" style="background-image:url('/images/campus-aerial.jpg')">
+    <div class="wrap page-hero-copy">
+      <p class="kicker" style="color:#ffbe32;">News</p>
+      <h1>Announcements and visits</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap">
+      <div class="news-list">
+        {news.map((item) => (
+          <article class="news-item">
+            <p class="kicker">{formatDate(item.data.date)}</p>
+            <div>
+              <h2>{item.data.title}</h2>
+              <p>{item.body}</p>
+              <p><a href={item.data.sourceUrl}>{item.data.sourceLabel}</a></p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

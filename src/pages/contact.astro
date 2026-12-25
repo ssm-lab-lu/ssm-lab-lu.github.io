@@ -1,0 +1,39 @@
+---
+import { getEntry } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const site = await getEntry("site", "home");
+if (!site) {
+  throw new Error("Missing site settings");
+}
+---
+
+<BaseLayout title="Contact">
+  <section class="page-hero" style="background-image:url('/images/ramsey-lake.jpg')">
+    <div class="wrap page-hero-copy">
+      <p class="kicker" style="color:#ffbe32;">Contact</p>
+      <h1>Visit, collaborate, or inquire about graduate study</h1>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap contact-layout">
+      <div>
+        <h2>Prof. Ezzeddin Bakhtavar</h2>
+        <p>Research lead, Smart and Sustainable Mining Lab</p>
+        <p><a href={`mailto:${site.data.contactEmail}`}>{site.data.contactEmail}</a></p>
+        <p>{site.data.contactPhone}</p>
+        <p>Office {site.data.office}</p>
+        <p>{site.data.address}</p>
+        <h2>Industry and research partners</h2>
+        <p>The lab welcomes conversation with mining equipment manufacturers, operators, and applied-research partners on intelligent mining systems, electrification safety, and critical-mineral supply chains.</p>
+        <p>Graduate inquiries can be sent to the research lead. Please include your program of interest and a short note on the research theme you want to pursue.</p>
+        <h2>Public faculty pages</h2>
+        <p><a href="https://laurentian.ca/academics/faculty-directory/ebakhtavar">Ezzeddin Bakhtavar</a> · <a href="https://laurentian.ca/academics/faculty-directory/ebenawuah">Eugene Ben-Awuah</a> · <a href="https://laurentian.ca/academics/faculty-directory/amaremi">Ahlam Maremi</a></p>
+        <p><a href="https://scholar.google.ca/citations?hl=en&user=7wepIpIAAAAJ">Bakhtavar on Google Scholar</a> · <a href="https://orcid.org/0000-0001-9524-2229">ORCID 0000-0001-9524-2229</a></p>
+        <p>Eugene Ben-Awuah: EBenAwuah@laurentian.ca, 705.675.1151 ext. 2195, office F220.</p>
+        <p>Ahlam Maremi: AMaremi@laurentian.ca, 705.675.1151 ext. 5638.</p>
+      </div>
+      <img src="/images/campus-fall.jpg" alt="Laurentian University campus" />
+    </div>
+  </section>
+</BaseLayout>

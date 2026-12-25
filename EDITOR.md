@@ -1,0 +1,57 @@
+# Lab editor guide
+
+This site can be updated without editing layout code.
+
+Public launch waits for Prof. Ezzeddin Bakhtavar's review of names, photos, project wording, and publication status.
+
+## Open the editor
+
+1. Start the site locally with `npm run dev`.
+2. In another terminal, run `npx decap-server` if you are editing on your own machine.
+3. Open `http://localhost:4321/admin/`.
+
+For local editing, Decap uses the local backend. After the GitHub repository is connected, lab members sign in at `/admin/` with GitHub. Saving writes Markdown or JSON into the matching content file and a rebuild publishes the update.
+
+## Add a person
+
+1. Open **People**.
+2. Choose **New People**.
+3. Fill in name, role, group (`leads` or `researchers`), order, and bio.
+4. Leave photo empty for a student until that person agrees to a portrait.
+5. Save.
+
+## Add a paper
+
+1. Open **Publications**.
+2. Choose **New Publications**.
+3. Enter the citation, year, venue, and DOI if one exists.
+4. Set status to `published`, `under-review`, or `accepted-abstract`. Do not upgrade a source status.
+5. Save.
+
+## Add a news item
+
+1. Open **News**.
+2. Choose **New News**.
+3. Enter the title, date, summary, public source URL, and source label.
+4. Save.
+
+## Add an achievement
+
+1. Open **Achievements**.
+2. Choose **New Achievements**.
+3. Enter the title, kind, source URL, and source label.
+4. Add a year only when the source gives one.
+5. Save.
+
+## Other collections
+
+- **Projects:** title, lead, problem, goal, status, and optional image.
+- **Site settings:** homepage introduction, contact block, and footer.
+
+## Review rules
+
+- Keep publication status exactly as the source states it.
+- Do not upload student photos until the person agrees.
+- Do not add unpublished experimental numbers or paper drafts.
+- BEV project wording stays at the laboratory-scale prototype described on the 11 September 2026 slides.
+- Slide photos, diagrams, and videos stay unpublished until reuse rights are confirmed.

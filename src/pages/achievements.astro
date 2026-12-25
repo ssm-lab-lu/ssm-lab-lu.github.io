@@ -1,0 +1,37 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const achievements = (await getCollection("achievements")).sort((a, b) => a.data.order - b.data.order);
+const labels = {
+  grant: "Grant",
+  award: "Award",
+  recognition: "Recognition",
+  publication: "Publication",
+};
+---
+
+<BaseLayout title="Achievements">
+  <section class="page-hero" style="background-image:url('/images/campus-fall.jpg')">
+    <div class="wrap page-hero-copy">
+      <p class="kicker">Achievements</p>
+      <h1>Grants, awards, and published work</h1>
+      <p>Each item below is taken from a public faculty page, funding announcement, or journal record.</p>
+    </div>
+  </section>
+  <section class="section">
+    <div class="wrap achievement-list">
+      {achievements.map((item) => (
+        <article class="achievement-row">
+          {item.data.image && <img src={item.data.image} alt="" />}
+          <div>
+            <p class="kicker">{labels[item.data.kind]}{item.data.year ? ` · ${item.data.year}` : ""}</p>
+            <h2>{item.data.title}</h2>
+            <p>{item.body}</p>
+            <p><a href={item.data.sourceUrl}>{item.data.sourceLabel}</a></p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+</BaseLayout>
