@@ -21,7 +21,6 @@ Checked on 25 December 2026. Status is `matched` when the statement was compared
 | iamgold-fund | Bakhtavar's Laurentian faculty page lists the IAMGOLD President’s Innovation Fund for Strategic Investment at Canada’s Mining University. The page gives no year. | Laurentian faculty directory | matched |
 | top-cited | Bakhtavar's faculty page states recognition among the world’s top 2% most-cited scientists in Mining Engineering since 2019. | Laurentian faculty directory | matched |
 | byob-triageiq | The 2026 Be Your Own Boss People’s Choice Award went to TriageIQ / Md Rashed Azad Chowdhury. This is not listed as an SSM Lab achievement. | Laurentian news, 23 April 2026 | matched |
-| school-listing | Laurentian lists Maremi, Ben-Awuah and Bakhtavar under Mine Planning, Optimization and Digital Mining, with the keyword Smart and Sustainable Mining. | Laurentian Engineering research page | matched |
 | bakhtavar-orcid | Bakhtavar ORCID is 0000-0001-9524-2229. | https://orcid.org/0000-0001-9524-2229 | matched |
 | ben-awuah-contact | Ben-Awuah contact is EBenAwuah@laurentian.ca, 705.675.1151 ext. 2195, office F220. | Laurentian faculty directory | matched |
 | maremi-contact | Maremi faculty directory lists AMaremi@laurentian.ca and 705.675.1151 ext. 5638. | Laurentian faculty directory | matched |
