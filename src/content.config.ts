@@ -6,7 +6,7 @@ const people = defineCollection({
   schema: z.object({
     name: z.string(),
     role: z.string(),
-    group: z.enum(["leads", "researchers"]),
+    group: z.enum(["leads", "researchers", "alumni"]),
     order: z.number(),
     email: z.string().optional(),
     photo: z.string().optional(),
@@ -40,7 +40,7 @@ const publications = defineCollection({
     year: z.number(),
     venue: z.string(),
     doi: z.string().optional(),
-    status: z.enum(["published", "under-review", "accepted-abstract"]),
+    status: z.enum(["published", "accepted", "under-review", "accepted-abstract"]),
     order: z.number(),
   }),
 });

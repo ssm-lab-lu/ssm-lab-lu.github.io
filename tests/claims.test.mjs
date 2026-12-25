@@ -17,6 +17,7 @@ test("required lab members are present", () => {
     "Solomon Acheampong",
     "Qurban Hussain Yar",
     "Athif Shaffy",
+    "Md Rashed Azad Chowdhury",
   ]) {
     assert.match(text, new RegExp(name), `missing person ${name}`);
   }

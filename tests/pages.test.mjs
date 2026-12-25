@@ -38,10 +38,35 @@ test("publications page includes newly listed faculty-page papers", () => {
   const html = readFileSync(resolve(dist, "publications/index.html"), "utf8");
   assert.match(html, /Scientific Reports/);
   assert.match(html, /Unmanned Mining Fleet Management/);
+  assert.match(html, /Resources Policy 95: 105178/);
+  assert.match(html, /Semi-Mobile IPCC/);
+  assert.match(html, /2024/);
 });
 
-test("people page uses initials when a student photo is absent", () => {
+test("people page shows graduate and alumni portraits", () => {
   const html = readFileSync(resolve(dist, "people/index.html"), "utf8");
   assert.match(html, /Athif Shaffy/);
+  assert.match(html, /\/images\/solomon-acheampong\.jpg/);
+  assert.match(html, /\/images\/qurban-hussain-yar\.jpg/);
+  assert.match(html, /\/images\/athif-shaffy\.jpg/);
+  assert.match(html, /Past students/);
+  assert.match(html, /Md Rashed Azad Chowdhury/);
+  assert.match(html, /\/images\/rashed-chowdhury\.jpg/);
   assert.match(html, /class="avatar-initials"/);
+});
+
+test("homepage recent papers include full citations", () => {
+  const html = readFileSync(resolve(dist, "index.html"), "utf8");
+  assert.match(html, /Recent papers/);
+  assert.match(html, /Acheampong, S\.O\., Bakhtavar, E\., Ben-Awuah, E\./);
+  assert.match(html, /Hussain Yar, Q\., Maremi, A\., Bakhtavar, E\./);
+  assert.match(html, /https:\/\/doi\.org\/10\.1007\/s42461-026-01640-x/);
+});
+
+test("achievements page uses a timeline without stock photos", () => {
+  const html = readFileSync(resolve(dist, "achievements/index.html"), "utf8");
+  assert.match(html, /achievement-timeline/);
+  assert.match(html, /\$119,758/);
+  assert.doesNotMatch(html, /cliff-fielding\.jpg/);
+  assert.doesNotMatch(html, /parker-building\.jpg/);
 });

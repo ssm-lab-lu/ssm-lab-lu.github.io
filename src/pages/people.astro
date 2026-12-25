@@ -6,6 +6,7 @@ import PersonCard from "../components/PersonCard.astro";
 const people = (await getCollection("people")).sort((a, b) => a.data.order - b.data.order);
 const leads = people.filter((person) => person.data.group === "leads");
 const researchers = people.filter((person) => person.data.group === "researchers");
+const alumni = people.filter((person) => person.data.group === "alumni");
 ---
 
 <BaseLayout title="People">
@@ -13,7 +14,7 @@ const researchers = people.filter((person) => person.data.group === "researchers
     <div class="wrap page-hero-copy">
       <p class="kicker" style="color:#ffbe32;">People</p>
       <h1>Research team</h1>
-      <p>Research leads and graduate researchers working from Laurentian University in Sudbury.</p>
+      <p>Research leads, graduate researchers, and past students connected with the lab at Laurentian University in Sudbury.</p>
     </div>
   </section>
   <section class="section">
@@ -35,7 +36,6 @@ const researchers = people.filter((person) => person.data.group === "researchers
         ))}
       </div>
       <h2 style="margin-top: 2.5rem;">Graduate researchers</h2>
-      <p class="muted">Student portraits stay unpublished until each researcher agrees.</p>
       <div class="people-grid">
         {researchers.map((person) => (
           <PersonCard
@@ -51,6 +51,26 @@ const researchers = people.filter((person) => person.data.group === "researchers
           />
         ))}
       </div>
+      {alumni.length > 0 && (
+        <>
+          <h2 style="margin-top: 2.5rem;">Past students</h2>
+          <div class="people-grid">
+            {alumni.map((person) => (
+              <PersonCard
+                name={person.data.name}
+                role={person.data.role}
+                affiliation={person.data.affiliation}
+                email={person.data.email}
+                photo={person.data.photo}
+                scholar={person.data.scholar}
+                profile={person.data.profile}
+                orcid={person.data.orcid}
+                bio={person.body ?? ""}
+              />
+            ))}
+          </div>
+        </>
+      )}
     </div>
   </section>
 </BaseLayout>

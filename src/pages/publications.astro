@@ -2,9 +2,13 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const publications = (await getCollection("publications")).sort((a, b) => a.data.order - b.data.order);
+const publications = (await getCollection("publications")).sort(
+  (a, b) => b.data.year - a.data.year || a.data.order - b.data.order,
+);
+const years = [...new Set(publications.map((item) => item.data.year))];
 const labels = {
   published: "Published",
+  accepted: "Accepted",
   "under-review": "Under review",
   "accepted-abstract": "Accepted abstract",
 };
@@ -15,27 +19,32 @@ const labels = {
     <div class="wrap page-hero-copy">
       <p class="kicker" style="color:#ffbe32;">Publications</p>
       <h1>Papers and abstracts</h1>
-      <p>Status follows the cited public source. Under-review items are not listed as published. The full faculty lists are on the <a href="https://laurentian.ca/academics/faculty-directory/ebakhtavar">Bakhtavar</a> and <a href="https://laurentian.ca/academics/faculty-directory/ebenawuah">Ben-Awuah</a> Laurentian pages, and on <a href="https://scholar.google.ca/citations?hl=en&user=7wepIpIAAAAJ">Google Scholar</a>.</p>
+      <p>Faculty-page papers from 2024 onward, plus current under-review items and the BEV conference abstract. Status follows the cited public source. Full lists are on the <a href="https://laurentian.ca/academics/faculty-directory/ebakhtavar">Bakhtavar</a> and <a href="https://laurentian.ca/academics/faculty-directory/ebenawuah">Ben-Awuah</a> Laurentian pages, and on <a href="https://scholar.google.ca/citations?hl=en&user=7wepIpIAAAAJ">Google Scholar</a>.</p>
     </div>
   </section>
   <section class="section">
     <div class="wrap">
-      <div class="pub-list">
-        {publications.map((item) => (
-          <article class="pub-item">
-            <div>
-              <span class={`status ${item.data.status}`}>{labels[item.data.status]}</span>
-              <p class="muted">{item.data.year}</p>
-            </div>
-            <div>
-              <h2>{item.data.title}</h2>
-              <p>{item.data.citation}</p>
-              <p class="muted">{item.data.venue}</p>
-              {item.data.doi && <p><a href={item.data.doi}>{item.data.doi}</a></p>}
-            </div>
-          </article>
-        ))}
-      </div>
+      {years.map((year) => (
+        <section class="pub-year">
+          <h2>{year}</h2>
+          <div class="pub-list">
+            {publications.filter((item) => item.data.year === year).map((item) => (
+              <article class="pub-item">
+                <div>
+                  <span class={`status ${item.data.status}`}>{labels[item.data.status]}</span>
+                  <p class="muted">{item.data.year}</p>
+                </div>
+                <div>
+                  <h3>{item.data.title}</h3>
+                  <p>{item.data.citation}</p>
+                  <p class="muted">{item.data.venue}</p>
+                  {item.data.doi && <p><a href={item.data.doi}>{item.data.doi}</a></p>}
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
   </section>
 </BaseLayout>

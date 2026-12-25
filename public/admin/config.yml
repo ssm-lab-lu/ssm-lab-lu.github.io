@@ -20,7 +20,7 @@ collections:
     fields:
       - { label: Name, name: name, widget: string }
       - { label: Role, name: role, widget: string }
-      - { label: Group, name: group, widget: select, options: ["leads", "researchers"] }
+      - { label: Group, name: group, widget: select, options: ["leads", "researchers", "alumni"] }
       - { label: Order, name: order, widget: number }
       - { label: Email, name: email, widget: string, required: false }
       - { label: Photo, name: photo, widget: string, required: false }
@@ -58,7 +58,7 @@ collections:
       - { label: Year, name: year, widget: number }
       - { label: Venue, name: venue, widget: string }
       - { label: DOI, name: doi, widget: string, required: false }
-      - { label: Status, name: status, widget: select, options: ["published", "under-review", "accepted-abstract"] }
+      - { label: Status, name: status, widget: select, options: ["published", "accepted", "under-review", "accepted-abstract"] }
       - { label: Order, name: order, widget: number }
       - { label: Notes, name: body, widget: markdown, required: false }
 

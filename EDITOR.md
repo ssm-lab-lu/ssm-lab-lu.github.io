@@ -16,8 +16,8 @@ For local editing, Decap uses the local backend. After the GitHub repository is 
 
 1. Open **People**.
 2. Choose **New People**.
-3. Fill in name, role, group (`leads` or `researchers`), order, and bio.
-4. Leave photo empty for a student until that person agrees to a portrait.
+3. Fill in name, role, group (`leads`, `researchers`, or `alumni`), order, and bio.
+4. Add a photo only when a public photograph names the person, or the person agrees.
 5. Save.
 
 ## Add a paper
@@ -51,7 +51,7 @@ For local editing, Decap uses the local backend. After the GitHub repository is 
 ## Review rules
 
 - Keep publication status exactly as the source states it.
-- Do not upload student photos until the person agrees.
+- Do not upload private student photos until the person agrees. Public named photographs may be used with a credit.
 - Do not add unpublished experimental numbers or paper drafts.
 - BEV project wording stays at the laboratory-scale prototype described on the 11 September 2026 slides.
 - Slide photos, diagrams, and videos stay unpublished until reuse rights are confirmed.

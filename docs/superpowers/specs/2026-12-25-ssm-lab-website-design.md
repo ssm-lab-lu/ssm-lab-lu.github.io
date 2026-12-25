@@ -1,4 +1,4 @@
-# Smart and Sustainable Mining Lab website — design
+# Smart and Sustainable Mining Lab website design
 
 Date: 25 December 2026  
 Status: approved for implementation  

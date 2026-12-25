@@ -27,5 +27,14 @@ Checked on 25 December 2026. Status is `matched` when the statement was compared
 | q-learning-2026 | Maremi and Bakhtavar are co-authors of the 2026 Scientific Reports paper on Q-learning for waste-rock reduction. | Bakhtavar faculty page | matched |
 | fleet-2026 | Ben-Awuah and Bakhtavar are co-authors of the 2026 IJMRE paper on open-pit fleet optimization. | Bakhtavar faculty page | matched |
 | fleet-2025 | Ben-Awuah and Bakhtavar are co-authors of the 2025 Expert Systems With Applications paper on unmanned mining fleet management. | Bakhtavar faculty page | matched |
+| solomon-photo | The Solomon Acheampong portrait is the public GitHub avatar for achesolo, whose GitHub name is Solomon Acheampong. | https://github.com/achesolo | matched |
+| yar-photo | The Sudbury Star caption identifies Qurbankhaton Hussain Yar as the person on the right in the 1 July 2025 campus photograph. | https://www.thesudburystar.com/life/canada-day-a-chance-for-afghan-women-to-continue-learning-in-sudbury | matched |
+| shaffy-photo | Cambrian College caption lists Athif Shaffy second from the left in the 5 September 2024 alumni-app group photograph. | https://cambriancollege.ca/news/2024/09/cambrian-college-graduates-develop-mobile-app-just-for-college-alumni | matched |
+| chowdhury-alumni | Md Rashed Azad Chowdhury completed an MSc in Computational Sciences at Laurentian. CROSH announced his May 2026 thesis defence on AI-driven IoT monitoring of tailings flow behaviour. He named Bakhtavar as a DamSentinel mentor. | CROSH LinkedIn, 20 May 2026; Chowdhury LinkedIn | matched |
+| chowdhury-2024 | From 2024 onward, Chowdhury's public LinkedIn lists Laurentian graduate teaching assistant work from September 2024, CROSH research assistant work from March 2025, and SSML IIoT research project lead work from June 2025 to May 2026. | https://www.linkedin.com/in/rashed-chowdhury-pmp%C2%AE-a145325a/ | matched |
+| pubs-2024 | Bakhtavar's Laurentian faculty page lists five 2024 papers, and Ben-Awuah's faculty page lists the 2024 semi-mobile IPCC paper. | Laurentian faculty directories | matched |
+| yar-2024 | The Sudbury Star reported that Qurbankhaton Hussain Yar arrived at Laurentian in August 2024. | Sudbury Star, 1 July 2025 | matched |
+| acheampong-2025 | Ben-Awuah's faculty page lists Solomon Acheampong as MASc 2023. Acheampong's public LinkedIn lists PhD mine-planning work at Laurentian from January 2025. | Laurentian faculty directory; LinkedIn | matched |
+| chowdhury-photo | The alumni portrait is cropped from the Be Your Own Boss 2026 collage supplied for this review draft. | User-supplied collage, 14 April 2026 event | matched |
 
 Machine-readable copy: `content/sources/claims.json`.

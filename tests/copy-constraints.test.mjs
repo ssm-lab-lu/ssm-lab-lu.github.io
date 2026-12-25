@@ -31,3 +31,17 @@ test("site copy does not claim demonstrated BEV thermal-runaway warning performa
   }
   assert.match(text, /laboratory-scale pathway/);
 });
+
+test("public site copy does not use em dashes", () => {
+  const files = walk(resolve(root, "src")).filter((path) =>
+    /\.(md|json|astro|ts|css)$/.test(path),
+  );
+  const text = files.map((path) => readFileSync(path, "utf8")).join("\n");
+  assert.equal(text.includes("—"), false, "em dash found in site source");
+});
+
+test("site brand uses a hyphen and keeps the lab name", () => {
+  const layout = readFileSync(resolve(root, "src/layouts/BaseLayout.astro"), "utf8");
+  assert.match(layout, /SSM - Smart and Sustainable Mining Lab/);
+  assert.equal(layout.includes("SSM Lab:"), false);
+});

@@ -22,7 +22,7 @@ npm run build
 npm test
 ```
 
-Checked on 25 December 2026: `npm test` passed 14 tests, including schema, route, CMS, date, achievements, and BEV copy constraints.
+Checked on 25 December 2026: `npm test` covers schema, routes, CMS, dates, achievements, portraits, homepage citations, em dashes, and BEV copy constraints.
 
 ## Editing
 
