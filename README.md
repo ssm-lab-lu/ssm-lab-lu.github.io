@@ -34,6 +34,6 @@ The first shareable artifact is a review URL plus the claims checklist. A custom
 
 A temporary review URL was opened for this draft. It is not a public launch.
 
-The intended GitHub repository is `athifashaffy/ssm-lab-website`. This draft is kept separate from `bev-research`.
+The GitHub repository is https://github.com/athifashaffy/ssm-lab-website. This draft is kept separate from `bev-research`.
 
 AI-assisted code. Content is drawn from public faculty pages, public funding announcements, and the 11 September 2026 team slides.
