@@ -17,7 +17,6 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
     <div class="wrap">
       {projects.map((project) => (
         <article class="project-feature">
-          {project.data.image && <img src={withBase(project.data.image)} alt="" />}
           <div class="project-copy">
             <p class="kicker">{project.data.theme}</p>
             <h2>{project.data.title}</h2>
