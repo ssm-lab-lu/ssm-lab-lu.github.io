@@ -3,7 +3,6 @@ import { optionPath } from "../../option-b/paths";
 import { getCollection } from "astro:content";
 import BaseLayout from "../../option-b/Layout.astro";
 import Icon from "../../option-b/Icon.astro";
-import ResearchArt from "../../option-b/ResearchArt.astro";
 
 const projects = (await getCollection("reviewProjects")).sort((a, b) => a.data.order - b.data.order);
 const people = new Set((await getCollection("people")).map(person => person.id));
@@ -15,7 +14,6 @@ const people = new Set((await getCollection("people")).map(person => person.id))
     </nav>
     {projects.map(project => (
       <article class="project" id={project.id}>
-        <div class="project-art"><ResearchArt project={project} /></div>
         <div>
           <div class="paper-meta">{project.data.theme}<span class="status">{project.data.status}</span></div>
           <h2>{project.data.title}</h2>

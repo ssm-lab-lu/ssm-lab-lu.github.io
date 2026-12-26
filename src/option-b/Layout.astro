@@ -48,8 +48,7 @@ const pageTitle = path === "/" ? labName + " | Laurentian University" : title + 
     <header class="site-header">
       <div class="wrap header-inner">
         <a class="brand" href={optionPath("/")} title="SSM - Smart and Sustainable Mining Lab">
-          <img width="132" height="75" src={withBase("/images/ssm-logo.svg#on-white")} alt="Smart and Sustainable Mining" />
-          <span class="university">Laurentian<br />University</span>
+          <span class="university">SSM Lab<br />Laurentian University</span>
         </a>
         <button class="menu-toggle" hidden aria-controls="primary" aria-expanded="false">
           Menu <Icon name="menu" /><Icon name="close" />
@@ -80,7 +79,6 @@ const pageTitle = path === "/" ? labName + " | Laurentian University" : title + 
     <footer class="site-footer">
       <div class="wrap">
         <div class="footer-grid">
-          <img class="lab-logo" src={withBase("/images/ssm-logo.svg")} width="178" height="101" alt="Smart and Sustainable Mining" loading="lazy" />
           <div>
             <a class="footer-name" href={optionPath("/")}>{labName}</a>
             <p><a href="https://laurentian.ca/">Laurentian University <Icon name="external" size={14}/></a></p>

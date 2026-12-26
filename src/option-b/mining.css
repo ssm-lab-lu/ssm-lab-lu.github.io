@@ -87,7 +87,7 @@ button { background: none; padding: 0; border: 0; }
 .header-inner { min-height: 5.95rem; justify-content: space-between; gap: 1rem; }
 .brand { gap: .75rem; color: var(--navy); text-decoration: none; line-height: 1; }
 .brand img, .lab-logo { flex: none; height: auto; }
-.university { font-size: 1.03rem; font-weight: 670; line-height: 1.14; letter-spacing: -.025em; border-left: 1px solid #c1cdd9; padding: .18rem 0 .18rem 1rem; }
+.university { font-size: 1.03rem; font-weight: 670; line-height: 1.14; letter-spacing: -.025em; }
 #primary { gap: clamp(1.2rem, 2.45vw, 2.6rem); }
 #primary a:not(.button) {
   position: relative; color: var(--navy); padding-block: .5rem;
@@ -205,7 +205,7 @@ address { font-style: normal; }
 .subnav { display: flex; flex-wrap: wrap; gap: .8rem 2.25rem; padding-block: 1.65rem; }
 .subnav a { font-weight: 600; font-size: .98rem; }
 .project, .story {
-  display: grid; grid-template-columns: 30% 1fr; gap: 7%; padding-block: var(--space);
+  display: grid; grid-template-columns: minmax(0, 1fr); gap: 7%; padding-block: var(--space);
   border-top: 1px solid var(--line);
 }
 .project-art { align-self: center; }
