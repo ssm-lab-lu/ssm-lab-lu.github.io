@@ -31,7 +31,9 @@ test("achievements page lists sourced grants and awards", () => {
   const html = readFileSync(resolve(dist, "achievements/index.html"), "utf8");
   assert.match(html, /NSERC Discovery Development Grant/);
   assert.match(html, /IAMGOLD President/);
-  assert.match(html, /\$119,758/);
+  assert.match(html, /Dr\. Ezzeddin Bakhtavar/);
+  assert.doesNotMatch(html, /CFI support/);
+  assert.doesNotMatch(html, /\$119,758/);
 });
 
 test("publications page includes newly listed faculty-page papers", () => {
@@ -68,6 +70,8 @@ test("people page shows graduate and alumni portraits", () => {
 
 test("homepage recent papers include full citations", () => {
   const html = readFileSync(resolve(dist, "index.html"), "utf8");
+  assert.doesNotMatch(html, /portraits come from LinkedIn/);
+  assert.doesNotMatch(html, /supplied his portrait/);
   assert.match(html, /Recent papers/);
   assert.match(html, /Acheampong, S\.O\., Bakhtavar, E\., Ben-Awuah, E\./);
   assert.match(html, /Hussain Yar, Q\., Maremi, A\., Bakhtavar, E\./);
@@ -77,7 +81,8 @@ test("homepage recent papers include full citations", () => {
 test("achievements page uses a timeline without stock photos", () => {
   const html = readFileSync(resolve(dist, "achievements/index.html"), "utf8");
   assert.match(html, /achievement-timeline/);
-  assert.match(html, /\$119,758/);
+  assert.match(html, /Dr\. Ezzeddin Bakhtavar/);
+  assert.doesNotMatch(html, /\$119,758/);
   assert.doesNotMatch(html, /cliff-fielding\.jpg/);
   assert.doesNotMatch(html, /parker-building\.jpg/);
 });
