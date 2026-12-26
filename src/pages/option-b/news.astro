@@ -7,7 +7,7 @@ import { formatDate } from "../../option-b/formatDate";
 
 const news = (await getCollection("news")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
-<BaseLayout title="Lab news" banner="campus-aerial.jpg" description="Announcements and funding news from the Smart and Sustainable Mining Lab at Laurentian University.">
+<BaseLayout title="Lab news" banner="campus-aerial.webp" description="Announcements and funding news from the Smart and Sustainable Mining Lab at Laurentian University.">
   <div class="wrap section">
     {news.map(item => (
       <article class="story" id={item.id}>

@@ -1,22 +1,26 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import ResearchAreas from "../components/ResearchAreas.astro";
 import { withBase } from "../utils/withBase";
 
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 ---
 
 <BaseLayout title="Research">
-  <section class="page-hero" style={`background-image:url('${withBase("/images/nickel-rim.jpg")}')`}>
+  <section class="page-hero research-banner" style={`background-image:url('${withBase("/images/nickel-rim.jpg")}')`}>
     <div class="wrap page-hero-copy">
       <h1>Projects and programs</h1>
-      <p>The team's work runs from mine planning and operational intelligence to mine electrification safety and critical-mineral supply chains.</p>
+      <p>We study how to plan underground mines, monitor ore quality, operate battery electric vehicles safely and manage critical mineral supply chains.</p>
     </div>
   </section>
-  <section class="section">
-    <div class="wrap">
+  <div class="research-overview">
+    <ResearchAreas projectIds={projects.map(project => project.id)} />
+  </div>
+  <section class="section" aria-label="Project details">
+    <div class="wrap" id="projects">
       {projects.map((project) => (
-        <article class="project-feature">
+        <article class="project-feature" id={project.id} tabindex="-1">
           <div class="project-copy">
             <p class="kicker">{project.data.theme}</p>
             <h2>{project.data.title}</h2>

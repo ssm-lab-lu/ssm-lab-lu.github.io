@@ -1,0 +1,31 @@
+---
+import { getCollection } from "astro:content";
+import Icon from "../option-b/Icon.astro";
+import ResearchArt from "../option-b/ResearchArt.astro";
+
+interface Props {
+  researchPath?: string;
+  projectIds?: string[];
+}
+
+const { researchPath = "", projectIds } = Astro.props;
+const areas = (await getCollection("reviewProjects"))
+  .filter(area => !projectIds || projectIds.includes(area.id))
+  .sort((a, b) => a.data.order - b.data.order)
+  .slice(0, 4);
+---
+<section class="wrap section research-areas" aria-labelledby="research-areas-title">
+  <div class="section-heading">
+    <h2 id="research-areas-title">Research areas</h2>
+    <a class="text-link" href={researchPath || "#projects"}>View all projects <Icon name="arrow" /></a>
+  </div>
+  <div class="areas-grid">
+    {areas.map(area => (
+      <a class="area" href={researchPath + "#" + area.id}>
+        <div class="area-art"><ResearchArt project={area} /></div>
+        <h3>{area.data.theme} <Icon name="arrow" size={18} /></h3>
+        <p>{area.data.summary || area.data.goal}</p>
+      </a>
+    ))}
+  </div>
+</section>

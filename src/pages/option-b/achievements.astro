@@ -5,7 +5,7 @@ import Icon from "../../option-b/Icon.astro";
 const achievements = (await getCollection("achievements")).sort((a, b) => a.data.order - b.data.order);
 const labels = { grant: "Grant", award: "Award", recognition: "Recognition", publication: "Publication" };
 ---
-<BaseLayout title="Achievements" banner="campus-fall.jpg" description="Research grants, awards and recognition for members of Laurentian University’s Smart and Sustainable Mining Lab.">
+<BaseLayout title="Achievements" banner="campus-fall.webp" description="Research grants, awards and recognition for members of Laurentian University’s Smart and Sustainable Mining Lab.">
   <div class="wrap section achievement-grid">
     {achievements.map(item => (
       <article class="achievement-card" id={item.id}>

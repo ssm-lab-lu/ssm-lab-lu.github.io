@@ -25,7 +25,7 @@ if (!site) {
 
 <BaseLayout title="Home" description={site.data.intro}>
   <section class="home-mosaic" aria-label="Lab photographs">
-    <a class="tile tile-hero" href={withBase("/research")} style={`background-image:url('${withBase("/images/campus-aerial.jpg")}')`}>
+    <a class="tile tile-hero" href={withBase("/research")} style={`background-image:url('${withBase("/images/campus-aerial.webp")}')`}>
       <div class="tile-copy">
         <p>Laurentian University, Sudbury</p>
         <h1>Smart and Sustainable Mining Lab</h1>
@@ -35,16 +35,16 @@ if (!site) {
     <a class="tile" href={withBase("/research")} style={`background-image:url('${withBase("/images/nickel-rim.jpg")}')`}>
       <span class="tile-label">Research</span>
     </a>
-    <a class="tile" href={withBase("/publications")} style={`background-image:url('${withBase("/images/cliff-fielding.jpg")}')`}>
+    <a class="tile tile-library" href={withBase("/publications")} style={`background-image:url('${withBase("/images/campus-library.webp")}')`}>
       <span class="tile-label">Publications</span>
     </a>
-    <a class="tile" href={withBase("/people")} style={`background-image:url('${withBase("/images/bakhtavar.jpg")}')`}>
+    <a class="tile" href={withBase("/people")} style={`background-image:url('${withBase("/images/fielding-innovation.webp")}')`}>
       <span class="tile-label">People</span>
     </a>
-    <a class="tile" href={withBase("/achievements")} style={`background-image:url('${withBase("/images/parker-building.jpg")}')`}>
+    <a class="tile" href={withBase("/achievements")} style={`background-image:url('${withBase("/images/parker-building.webp")}')`}>
       <span class="tile-label">Achievements</span>
     </a>
-    <a class="tile tile-wide" href={withBase("/contact")} style={`background-image:url('${withBase("/images/ramsey-lake.jpg")}')`}>
+    <a class="tile tile-wide" href={withBase("/contact")} style={`background-image:url('${withBase("/images/campus-lakes.webp")}')`}>
       <span class="tile-label">Sudbury and Ramsey Lake</span>
     </a>
   </section>
@@ -89,7 +89,7 @@ if (!site) {
 
   <section class="section">
     <div class="wrap split">
-      <img src={withBase("/images/campus-fall.jpg")} alt="Laurentian University campus in autumn" />
+      <img src={withBase("/images/campus-fall.webp")} alt="Laurentian University campus in autumn" loading="lazy" />
       <div>
         <h2>Mining research on Ramsey Lake Road</h2>
         <p>{site.data.mission}</p>

@@ -10,11 +10,11 @@ const projects = await getCollection("reviewProjects");
 const groups = [
   { key: "leads", label: "Research leads" },
   { key: "researchers", label: "Graduate researchers" },
-  { key: "alumni", label: "Past students" },
+  { key: "alumni", label: "Past graduates" },
 ].map(group => ({ ...group, members: people.filter(person => person.data.group === group.key) }))
  .filter(group => group.members.length);
 ---
-<BaseLayout title="People" banner="parker-building.jpg" description="Meet the research leads, graduate researchers and alumni of the Smart and Sustainable Mining Lab at Laurentian University.">
+<BaseLayout title="People" banner="parker-building.webp" description="Meet the research leads, graduate researchers and alumni of the Smart and Sustainable Mining Lab at Laurentian University.">
   <div class="wrap section">
     {groups.map(group => (
       <section class="team-group" id={group.key}>

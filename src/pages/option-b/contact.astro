@@ -12,7 +12,7 @@ const { contactEmail, contactPhone, address, office } = site.data;
 const phone = contactPhone.replace(/ext\.?/i, ";ext=").replace(/[()\s-]/g, "");
 const email = "mailto:" + contactEmail;
 ---
-<BaseLayout title="Contact the lab" banner="ramsey-lake.jpg" description="Contact Dr. Ezzeddin Bakhtavar at Laurentian University in Sudbury about graduate study, research partnerships and lab visits.">
+<BaseLayout title="Contact the lab" banner="campus-lakes.webp" description="Contact Dr. Ezzeddin Bakhtavar at Laurentian University in Sudbury about graduate study, research partnerships and lab visits.">
   <div class="wrap section contact-layout">
     <section class="contact-info">
       {lead.data.photo && <img width="110" height="110" src={withBase(lead.data.photo)} alt={"Portrait of " + lead.data.name} />}

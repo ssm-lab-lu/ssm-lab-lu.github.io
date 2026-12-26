@@ -62,4 +62,8 @@ The campus site is at [the main address](https://ssm-lab-lu.github.io/). The [mi
 
 People, publications, news, achievements and contact information come from the same collections. The alternative project descriptions and artwork choices live in `src/option-b/projects/`. The preview's introductory text lives in `src/pages/option-b/index.astro`.
 
-Both headers use the [university’s bilingual logo](https://laurentienne.ca/themes/laurentian/logo.svg). The shared component in `src/components/LaurentianLogo.astro` uses the local copy in `src/assets/laurentian-university.svg`. Option B pairs it with the lab’s Mining Week logo in `public/images/ssm-logo.svg`. The `#on-white` version uses dark lettering for the white header.
+Both headers use the [university’s bilingual logo](https://laurentienne.ca/themes/laurentian/logo.svg). The shared component in `src/components/LaurentianLogo.astro` uses the local copy in `src/assets/laurentian-university.svg`. Option B pairs it with the transparent gear-and-leaf SSML logo in `src/assets/ssml.png`.
+
+The campus Research page and the mining homepage share the illustrated cards in `src/components/ResearchAreas.astro`. Match project filenames in `src/content/projects/` and `src/option-b/projects/` so each card can link to its own design’s project details.
+
+The campus photos come from Laurentian’s [summer and fall aerials](https://laurentienne.ca/), [campus map](https://laurentienne.ca/a-propos/plan-du-campus), [open house](https://laurentienne.ca/etudes/explore/portes-ouvertes), [library and services](https://laurentienne.ca/services) and [Jim Fielding Innovation Space](https://laurentienne.ca/recherche/espace-innovation-fielding) pages. The local WebP files in `public/images/` retain the university’s original resolution.

@@ -11,10 +11,10 @@ const alumni = people.filter((person) => person.data.group === "alumni");
 ---
 
 <BaseLayout title="People">
-  <section class="page-hero" style={`background-image:url('${withBase("/images/parker-building.jpg")}')`}>
+  <section class="page-hero" style={`background-image:url('${withBase("/images/parker-building.webp")}')`}>
     <div class="wrap page-hero-copy">
       <h1>Research team</h1>
-      <p>Research leads, graduate researchers, and past students at Laurentian University in Sudbury.</p>
+      <p>Research leads, graduate researchers, and past graduates at Laurentian University in Sudbury.</p>
     </div>
   </section>
   <section class="section">
@@ -59,7 +59,7 @@ const alumni = people.filter((person) => person.data.group === "alumni");
       </div>
       {alumni.length > 0 && (
         <div class="people-section">
-          <h2>Past students</h2>
+          <h2>Past graduates</h2>
           <div class="people-grid">
             {alumni.map((person) => (
               <PersonCard

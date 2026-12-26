@@ -92,8 +92,8 @@ button { background: none; padding: 0; border: 0; }
 }
 .brand::before { content: ""; width: 1px; height: calc(var(--lu-width) * .2); background: #c1cdd9; order: 1; }
 .lab-logo { order: 2; flex: none; }
-.lab-logo img { width: clamp(6.875rem, 10vw, 8.5rem); height: auto; }
-#primary { gap: clamp(1.1rem, 5vw - 2.25rem, 2.6rem); }
+.lab-logo img { width: clamp(8.875rem, 13vw, 12.25rem); height: auto; }
+#primary { gap: clamp(1rem, 6vw - 3.4rem, 2.5rem); }
 #primary a:not(.button) {
   position: relative; color: var(--navy); padding-block: .5rem;
   font-size: .975rem; font-weight: 560; text-decoration: none;
@@ -289,7 +289,6 @@ address { font-style: normal; }
 
 @media (max-width: 74rem) {
   :root { --gutter: 4.5vw; }
-  #primary { gap: clamp(1rem, 4vw - 1.7rem, 1.3rem); }
   .hero-intro { max-width: 27em; }
   .areas-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 2.5rem; }
   .area:nth-child(odd) { padding-inline: 0 2rem; border: 0; }
@@ -297,10 +296,10 @@ address { font-style: normal; }
   .updates { gap: 5%; grid-template-columns: 1.35fr 1fr; }
   .people-grid { gap: 1rem; }
 }
-@media (max-width: 66rem) {
+@media (max-width: 69rem) {
   .header-inner { min-height: 4.8rem; flex-wrap: wrap; gap: 0; }
   .brand { --lu-width: min(42vw, 14rem); margin-block: .55rem; }
-  .lab-logo img { width: min(23vw, 7.25rem); }
+  .lab-logo img { width: min(31vw, 11.25rem); }
   .menu-toggle { display: flex; align-items: center; gap: .55rem; padding-block: .7rem; font-weight: 600; }
   .menu-toggle[aria-expanded="true"] svg:first-of-type, .menu-toggle[aria-expanded="false"] svg:last-child,
   .menu-toggle:not([hidden])[aria-expanded="false"] + #primary { display: none; }
@@ -308,6 +307,8 @@ address { font-style: normal; }
   #primary a:not(.button) { border-top: 1px solid var(--line); padding: .66rem 0; }
   #primary a:not(.button)::after { width: 2rem; }
   #primary .button { margin-top: .8rem; }
+}
+@media (max-width: 66rem) {
   .people-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero::before {
     background: linear-gradient(90deg, #03192ff2, #041a32c2 35%, #041a324a 72%, transparent),
@@ -373,9 +374,9 @@ address { font-style: normal; }
   .person-card { padding-inline: 1.5rem; }
   .project-art { width: 68%; }
 }
-@media (max-width: 27.5rem) {
-  .brand { --lu-width: 44vw; --brand-gap: 2vw; }
-  .lab-logo img { width: 25vw; }
+@media (max-width: 36rem) {
+  .header-inner { width: calc(100% - 1.5rem); }
+  .brand { --brand-gap: 2vw; }
   .menu-toggle { justify-content: center; width: 2.75rem; }
   .menu-toggle span { display: none; }
 }

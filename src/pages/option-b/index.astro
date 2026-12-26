@@ -4,14 +4,13 @@ import { getCollection, getEntry } from "astro:content";
 import BaseLayout from "../../option-b/Layout.astro";
 import Icon from "../../option-b/Icon.astro";
 import MineGallery from "../../option-b/MineGallery.astro";
-import ResearchArt from "../../option-b/ResearchArt.astro";
+import ResearchAreas from "../../components/ResearchAreas.astro";
 import Paper from "../../option-b/Paper.astro";
 import { formatDate } from "../../option-b/formatDate";
 import { withBase } from "../../utils/withBase";
 
 const site = await getEntry("site", "home");
 if (!site) throw new Error("Missing site settings");
-const projects = (await getCollection("reviewProjects")).sort((a, b) => a.data.order - b.data.order);
 const news = (await getCollection("news")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const publications = (await getCollection("publications"))
   .filter(item => item.data.status === "published")
@@ -32,21 +31,7 @@ const publications = (await getCollection("publications"))
     <MineGallery />
   </section>
 
-  <section class="wrap section research-areas">
-    <div class="section-heading">
-      <h2>Research areas</h2>
-      <a class="text-link" href={optionPath("/research")}>View all projects <Icon name="arrow" /></a>
-    </div>
-    <div class="areas-grid">
-      {projects.slice(0, 4).map(project => (
-        <a class="area" href={optionPath("/research/#" + project.id)}>
-          <div class="area-art"><ResearchArt project={project} /></div>
-          <h3>{project.data.theme} <Icon name="arrow" size={18} /></h3>
-          <p>{project.data.summary || project.data.goal}</p>
-        </a>
-      ))}
-    </div>
-  </section>
+  <ResearchAreas researchPath={optionPath("/research")} />
 
   <div class="band">
     <div class="wrap section updates">
@@ -75,9 +60,9 @@ const publications = (await getCollection("publications"))
 
   <section class="wrap section collaborate">
     <div class="home-mosaic">
-      <img src={withBase("/images/campus-fall.jpg")} alt="Laurentian University campus in autumn" loading="lazy" />
-      <img src={withBase("/images/parker-building.jpg")} alt="Parker Building" loading="lazy" />
-      <img src={withBase("/images/ramsey-lake.jpg")} alt="Sudbury and Ramsey Lake" loading="lazy" />
+      <img src={withBase("/images/campus-fall.webp")} alt="Laurentian University campus in autumn" loading="lazy" />
+      <img src={withBase("/images/parker-building.webp")} alt="Parker Building" loading="lazy" />
+      <img src={withBase("/images/campus-lakes.webp")} alt="Sudbury and Ramsey Lake" loading="lazy" />
     </div>
     <div>
       <h2>Work with the lab</h2>

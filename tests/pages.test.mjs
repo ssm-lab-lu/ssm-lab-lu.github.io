@@ -55,7 +55,7 @@ test("people page shows graduate and alumni portraits", () => {
   assert.match(html, /\/images\/solomon-acheampong\.jpg/);
   assert.match(html, /\/images\/qurban-hussain-yar\.svg/);
   assert.match(html, /\/images\/athif-shaffy\.svg/);
-  assert.match(html, /Past students/);
+  assert.match(html, /Past graduates/);
   assert.match(html, /Md Rashed Azad Chowdhury/);
   assert.doesNotMatch(html, /RASHED CHOWDHURY, PMP®/);
   assert.match(html, /Qurban K Hussain Yar/);

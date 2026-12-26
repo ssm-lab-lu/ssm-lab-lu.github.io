@@ -22,8 +22,9 @@ test("both designs display Laurentian's bilingual logo and Option B links its la
     }
     assert.doesNotMatch(original, /href="\/option-b\//);
     const header = review.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
-    assert.match(header, /<a class="lab-logo" href="\/option-b\/"[^>]*>\s*<img src="\/images\/ssm-logo\.svg#on-white"[^>]*alt="Smart and Sustainable Mining Lab"/);
-    assert.doesNotMatch(header, />SSM Lab<\/a>/);
+    assert.match(header, /<a class="lab-logo" href="\/option-b\/"[^>]*>\s*<img [^>]*alt="SSML [^"]*Mining Laboratory"/);
+    assert.match(header, /src="\/_astro\/ssml\.[^"]+\.webp"/);
+    assert.doesNotMatch(header, />SSM Lab<\/a>|ssm-logo\.svg/);
     assert.match(review, /name="robots" content="noindex/);
     assert.equal((review.match(/aria-current="page"/g) || []).length, 1);
   }
@@ -36,6 +37,20 @@ test("the BEV safety card links to the matching underground mining project", () 
   const research = page("/option-b/research");
   assert.match(research, /href="#bev-thermal-prototype">BEV safety<\/a>/);
   assert.match(research, /<h2>Early warning of thermal runaway in underground mining BEVs<\/h2>/);
+});
+
+test("campus research cards show the four illustrations and jump to local projects", () => {
+  const html = page("/research");
+  const cards = [...html.matchAll(/<a class="area" href="#([^"]+)">([\s\S]*?)<\/a>/g)];
+  assert.equal(cards.length, 4);
+  assert.ok(html.includes('href="#projects"') && html.includes('id="projects"'));
+  const artwork = ["planning", "sensing", "battery", "supply"];
+  for (const [i, [, id, body]] of cards.entries()) {
+    assert.ok(body.includes(`class="illustration ${artwork[i]}"`));
+    assert.ok(html.includes(`<article class="project-feature" id="${id}"`));
+    assert.ok(page("/option-b/").includes(`href="/option-b/research/#${id}"`));
+  }
+  assert.match(cards[2][2], /BEV safety/);
 });
 
 test("research pages list projects without photos beside the text", () => {
@@ -70,6 +85,8 @@ test("every internal Option B link stays in its own site and resolves to a page 
 test("degree titles use the mixed-case role style on both People pages", () => {
   for (const path of ["/people", "/option-b/people"]) {
     const html = page(path);
+    assert.match(html, /<h2>Past graduates<\/h2>/);
+    assert.doesNotMatch(html, /past students/i);
     assert.match(html, /<p class="person-role">MASc Researcher<\/p>/);
     assert.match(html, /<p class="person-role">PhD Researcher<\/p>/);
   }
