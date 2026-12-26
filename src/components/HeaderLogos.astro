@@ -1,0 +1,34 @@
+---
+import { Image } from "astro:assets";
+import labLogo from "../assets/ssml.png";
+import LaurentianLogo from "./LaurentianLogo.astro";
+
+interface Props { home: string }
+const { home } = Astro.props;
+---
+
+<div class="header-logos">
+  <LaurentianLogo />
+  <a class="lab-logo" href={home} title="SSM - Smart and Sustainable Mining Lab">
+    <Image src={labLogo} width={600} quality={98} loading="eager" alt="SSML – Smart & Sustainable Mining Laboratory" />
+  </a>
+</div>
+
+<style>
+  .header-logos {
+    display: flex;
+    flex: none;
+    align-items: center;
+    gap: var(--brand-gap, clamp(.75rem, 1.2vw, 1.15rem));
+  }
+  .header-logos::before {
+    content: "";
+    order: 1;
+    flex: none;
+    width: 1px;
+    height: calc(var(--lu-width) * .2);
+    background: #c1cdd9;
+  }
+  .lab-logo { order: 2; flex: none; }
+  .lab-logo :global(img) { width: var(--ssml-width); height: auto; }
+</style>

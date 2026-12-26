@@ -4,10 +4,8 @@ import "@fontsource-variable/source-serif-4/standard.css";
 import "./mining.css";
 import { optionPath } from "./paths";
 import { getEntry } from "astro:content";
-import { Image } from "astro:assets";
-import labLogo from "../assets/ssml.png";
 import Icon from "./Icon.astro";
-import LaurentianLogo from "../components/LaurentianLogo.astro";
+import HeaderLogos from "../components/HeaderLogos.astro";
 import { stripBase, withBase } from "../utils/withBase";
 
 interface Props {
@@ -50,12 +48,7 @@ const pageTitle = path === "/" ? labName + " | Laurentian University" : title + 
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <div class="brand">
-          <LaurentianLogo />
-          <a class="lab-logo" href={optionPath("/")} title="SSM - Smart and Sustainable Mining Lab">
-            <Image src={labLogo} width={600} quality={98} loading="eager" alt="SSML – Smart & Sustainable Mining Laboratory" />
-          </a>
-        </div>
+        <HeaderLogos home={optionPath("/")} />
         <button class="menu-toggle" hidden aria-label="Menu" aria-controls="primary" aria-expanded="false">
           <span>Menu</span><Icon name="menu" /><Icon name="close" />
         </button>
@@ -99,7 +92,7 @@ const pageTitle = path === "/" ? labName + " | Laurentian University" : title + 
           <a href={"mailto:" + contactEmail}>{contactEmail}</a>
           <details>
             <summary>Image credits</summary>
-            <p>Campus photographs courtesy of <a href="https://laurentian.ca/">Laurentian University</a>. P199 photographed Nickel Rim South Mine (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>). The open-pit panorama and research drawings are AI-generated illustrations.</p>
+            <p>Campus and <a href="https://laurentian.ca/academics/program/mining-engineering">mining engineering photographs</a> courtesy of Laurentian University. P199 photographed Nickel Rim South Mine (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>). The open-pit panorama and research drawings are AI-generated illustrations.</p>
           </details>
         </div>
       </div>

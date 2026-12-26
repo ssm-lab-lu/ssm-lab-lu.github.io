@@ -1,6 +1,7 @@
 ---
 import "../styles/global.css";
-import LaurentianLogo from "../components/LaurentianLogo.astro";
+import HeaderLogos from "../components/HeaderLogos.astro";
+import Icon from "../option-b/Icon.astro";
 import { stripBase, withBase } from "../utils/withBase";
 
 interface Props {
@@ -37,12 +38,14 @@ const path = stripBase(Astro.url.pathname);
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <LaurentianLogo />
+        <HeaderLogos home={withBase("/")} />
         <a class="brand" href={withBase("/")}>
           <strong>SSM - Smart and Sustainable Mining Lab</strong>
           <small>Laurentian University, Sudbury, Ontario</small>
         </a>
-        <a class="header-contact" href={withBase("/contact")}>Contact the lab</a>
+        <a class="header-contact" href={withBase("/contact")} aria-label="Contact the lab">
+          <span>Contact the lab</span><Icon name="mail" />
+        </a>
       </div>
       <nav aria-label="Primary">
         <div class="wrap nav-inner">
@@ -63,7 +66,8 @@ const path = stripBase(Astro.url.pathname);
       <div class="wrap">
         <p>Smart and Sustainable Mining Lab, Laurentian University, 935 Ramsey Lake Road, Sudbury</p>
         <p class="credits">
-          Campus photographs: Laurentian University.
+          Campus aerial photographs courtesy of Laurentian University.
+          Wikimedia Commons contributors photographed the Cliff Fielding Building, Parker Building and Ramsey Lake.
           Nickel Rim South Mine photograph: P199, CC BY-SA 3.0.
           The research area illustrations were generated with AI.
         </p>

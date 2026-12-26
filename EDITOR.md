@@ -62,7 +62,9 @@ The campus site is at [the main address](https://ssm-lab-lu.github.io/). The [mi
 
 People, publications, news, achievements and contact information come from the same collections. The alternative project descriptions and artwork choices live in `src/option-b/projects/`. The preview's introductory text lives in `src/pages/option-b/index.astro`.
 
-Both headers use the [university’s bilingual logo](https://laurentienne.ca/themes/laurentian/logo.svg). The shared component in `src/components/LaurentianLogo.astro` uses the local copy in `src/assets/laurentian-university.svg`. Option B pairs it with the transparent gear-and-leaf SSML logo in `src/assets/ssml.png`.
+Both headers use `src/components/HeaderLogos.astro` to pair the [university’s bilingual logo](https://laurentienne.ca/themes/laurentian/logo.svg) with the transparent gear-and-leaf SSML logo in `src/assets/ssml.png`. The lab logo links to each design’s own homepage.
+
+The second slide on the mining homepage uses an underground fieldwork photo from [Laurentian’s Mining Engineering program](https://laurentienne.ca/etudes/programme/genie-minier).
 
 The campus Research page and the mining homepage share the illustrated cards in `src/components/ResearchAreas.astro`. Match project filenames in `src/content/projects/` and `src/option-b/projects/` so each card can link to its own design’s project details.
 

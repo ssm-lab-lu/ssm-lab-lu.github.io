@@ -77,6 +77,20 @@ test("people page shows graduate and alumni portraits", () => {
   assert.match(html, /laboratory-scale pathway toward mine-site deployment/);
 });
 
+test("the campus homepage keeps the selected mosaic and tile order", () => {
+  const html = readFileSync(resolve(dist, "index.html"), "utf8");
+  const mosaic = html.match(/<section class="home-mosaic"[\s\S]*?<\/section>/)[0];
+  const tiles = [...mosaic.matchAll(/<a class="tile[^"]*" href="([^"]+)"[^>]*\/images\/([\w.-]+)/g)];
+  assert.deepEqual(tiles.map(([, href, image]) => [href, image]), [
+    ["/research", "campus-aerial.webp"],
+    ["/research", "nickel-rim.jpg"],
+    ["/publications", "cliff-fielding.jpg"],
+    ["/people", "bakhtavar.jpg"],
+    ["/achievements", "parker-building.jpg"],
+    ["/contact", "ramsey-lake.jpg"],
+  ]);
+});
+
 test("homepage recent papers include full citations", () => {
   const html = readFileSync(resolve(dist, "index.html"), "utf8");
   assert.doesNotMatch(html, /portraits come from LinkedIn/);

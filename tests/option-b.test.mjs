@@ -7,26 +7,43 @@ const root = resolve(import.meta.dirname, "../dist");
 const page = (path) => readFileSync(resolve(root, "." + path, "index.html"), "utf8");
 const routes = ["", "research", "people", "publications", "news", "achievements", "contact"];
 
-test("both designs display Laurentian's bilingual logo and Option B links its lab logo to its own home page", () => {
+test("each design pairs Laurentian's bilingual logo with the same SSML logo linked to its own home page", () => {
   const logo = readFileSync(resolve(root, "../src/assets/laurentian-university.svg"), "utf8").trim();
+  const images = new Set();
   assert.match(page("/"), /class="tile tile-hero"/);
   assert.match(page("/option-b/"), /mine-panorama\.webp/);
   for (const slug of routes) {
     const original = page("/" + slug);
     const review = page("/option-b/" + slug);
-    for (const html of [original, review]) {
+    for (const [html, home] of [[original, "/"], [review, "/option-b/"]]) {
       const header = html.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
       assert.match(header, /href="https:\/\/laurentian\.ca\/"[^>]*aria-label="Laurentian University \/ Université Laurentienne"/);
       assert.ok(header.includes(logo), "Missing Laurentian SVG on " + slug);
       assert.match(header, /SSM - Smart and Sustainable Mining Lab/);
+      assert.ok(header.indexOf(logo) < header.indexOf('class="lab-logo"'));
+      const lab = header.match(/<a class="lab-logo" href="([^"]+)"[^>]*>\s*<img [^>]*src="(\/_astro\/ssml\.[^"]+\.webp)"[^>]*alt="SSML [^"]*Mining Laboratory"/);
+      assert.ok(lab, "Missing lab logo on " + home + slug);
+      assert.equal(lab[1], home);
+      images.add(lab[2]);
+      assert.doesNotMatch(header, />SSM Lab<\/a>|ssm-logo\.svg/);
     }
     assert.doesNotMatch(original, /href="\/option-b\//);
-    const header = review.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
-    assert.match(header, /<a class="lab-logo" href="\/option-b\/"[^>]*>\s*<img [^>]*alt="SSML [^"]*Mining Laboratory"/);
-    assert.match(header, /src="\/_astro\/ssml\.[^"]+\.webp"/);
-    assert.doesNotMatch(header, />SSM Lab<\/a>|ssm-logo\.svg/);
     assert.match(review, /name="robots" content="noindex/);
     assert.equal((review.match(/aria-current="page"/g) || []).length, 1);
+  }
+  assert.equal(images.size, 1);
+});
+
+test("the mining gallery shows Laurentian underground fieldwork between the mine and campus views", () => {
+  const scenes = page("/option-b/").match(/<div class="scenes">([\s\S]*?)<\/div>/)[1];
+  const sources = [...scenes.matchAll(/src="\/images\/([^"]+)"/g)].map(match => match[1]);
+  assert.deepEqual(sources, ["mine-panorama.webp", "laurentian-mining.webp", "campus-aerial.webp"]);
+});
+
+test("both home and news feeds retain the grant without the faculty appointment", () => {
+  for (const route of ["/", "/news", "/option-b/", "/option-b/news"]) {
+    assert.match(page(route), /NSERC Discovery Development Grant/);
+    assert.doesNotMatch(page(route), /faculty-join-2025|Bakhtavar joins Laurentian University|2025-03-06/);
   }
 });
 
