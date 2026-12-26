@@ -47,7 +47,7 @@ test("people page shows graduate and alumni portraits", () => {
   const html = readFileSync(resolve(dist, "people/index.html"), "utf8");
   assert.match(html, /Athif Shaffy/);
   assert.match(html, /\/images\/solomon-acheampong\.jpg/);
-  assert.match(html, /\/images\/qurban-hussain-yar\.jpg/);
+  assert.match(html, /\/images\/qurban-hussain-yar\.svg/);
   assert.match(html, /\/images\/athif-shaffy\.svg/);
   assert.match(html, /Past students/);
   assert.match(html, /RASHED CHOWDHURY, PMP®/);
