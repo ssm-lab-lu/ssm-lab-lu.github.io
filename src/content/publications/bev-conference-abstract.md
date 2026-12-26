@@ -6,4 +6,3 @@ venue: Conference abstract
 status: accepted-abstract
 order: 7
 ---
-The 11 September 2026 slides record one conference abstract accepted for Athif Shaffy's MASc research. This entry does not report experimental results.
