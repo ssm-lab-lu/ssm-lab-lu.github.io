@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/withBase";
 
 const publications = (await getCollection("publications")).sort(
   (a, b) => b.data.year - a.data.year || a.data.order - b.data.order,
@@ -15,7 +16,7 @@ const labels = {
 ---
 
 <BaseLayout title="Publications">
-  <section class="page-hero" style="background-image:url('/images/cliff-fielding.jpg')">
+  <section class="page-hero" style={`background-image:url('${withBase("/images/cliff-fielding.jpg")}')`}>
     <div class="wrap page-hero-copy">
       <h1>Papers and abstracts</h1>
       <p>Faculty-page papers from 2024 onward, plus current under-review items and the BEV conference abstract. Status follows the cited public source. Full lists are on the <a href="https://laurentian.ca/academics/faculty-directory/ebakhtavar">Bakhtavar</a> and <a href="https://laurentian.ca/academics/faculty-directory/ebenawuah">Ben-Awuah</a> Laurentian pages, and on <a href="https://scholar.google.ca/citations?hl=en&user=7wepIpIAAAAJ">Google Scholar</a>.</p>

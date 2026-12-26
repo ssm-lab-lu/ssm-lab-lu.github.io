@@ -1,6 +1,7 @@
 ---
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/withBase";
 
 const achievements = (await getCollection("achievements")).sort((a, b) => a.data.order - b.data.order);
 const labels = {
@@ -12,7 +13,7 @@ const labels = {
 ---
 
 <BaseLayout title="Achievements">
-  <section class="page-hero" style="background-image:url('/images/campus-fall.jpg')">
+  <section class="page-hero" style={`background-image:url('${withBase("/images/campus-fall.jpg")}')`}>
     <div class="wrap page-hero-copy">
       <h1>Grants, awards, and published work</h1>
       <p>Public funding, recognition, and a student paper from the Smart and Sustainable Mining team.</p>

@@ -11,6 +11,8 @@ interface Props {
   bio: string;
 }
 
+import { withBase } from "../utils/withBase";
+
 const { name, role, affiliation, email, photo, scholar, profile, orcid, bio } = Astro.props;
 const parts = name.split(" ").filter(Boolean);
 const initials = `${parts[0]?.[0] ?? ""}${parts.at(-1)?.[0] ?? ""}`;
@@ -30,7 +32,7 @@ const profileLabel = profile?.includes("linkedin.com")
       photo && (
         <img
           class="avatar"
-          src={photo}
+          src={withBase(photo)}
           alt={`Portrait of ${name}`}
           onerror="this.remove()"
         />

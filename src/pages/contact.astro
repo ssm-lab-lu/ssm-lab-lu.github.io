@@ -1,6 +1,7 @@
 ---
 import { getEntry } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { withBase } from "../utils/withBase";
 
 const site = await getEntry("site", "home");
 if (!site) {
@@ -9,7 +10,7 @@ if (!site) {
 ---
 
 <BaseLayout title="Contact">
-  <section class="page-hero" style="background-image:url('/images/ramsey-lake.jpg')">
+  <section class="page-hero" style={`background-image:url('${withBase("/images/ramsey-lake.jpg")}')`}>
     <div class="wrap page-hero-copy">
       <h1>Visit, collaborate, or inquire about graduate study</h1>
     </div>
@@ -32,7 +33,7 @@ if (!site) {
         <p>Eugene Ben-Awuah: EBenAwuah@laurentian.ca, 705.675.1151 ext. 2195, office F220.</p>
         <p>Ahlam Maremi: AMaremi@laurentian.ca, 705.675.1151 ext. 5638.</p>
       </div>
-      <img src="/images/campus-fall.jpg" alt="Laurentian University campus" />
+      <img src={withBase("/images/campus-fall.jpg")} alt="Laurentian University campus" />
     </div>
   </section>
 </BaseLayout>

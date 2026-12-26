@@ -2,6 +2,7 @@
 import { getCollection } from "astro:content";
 import BaseLayout from "../layouts/BaseLayout.astro";
 import PersonCard from "../components/PersonCard.astro";
+import { withBase } from "../utils/withBase";
 
 const people = (await getCollection("people")).sort((a, b) => a.data.order - b.data.order);
 const leads = people.filter((person) => person.data.group === "leads");
@@ -10,7 +11,7 @@ const alumni = people.filter((person) => person.data.group === "alumni");
 ---
 
 <BaseLayout title="People">
-  <section class="page-hero" style="background-image:url('/images/parker-building.jpg')">
+  <section class="page-hero" style={`background-image:url('${withBase("/images/parker-building.jpg")}')`}>
     <div class="wrap page-hero-copy">
       <h1>Research team</h1>
       <p>Research leads, graduate researchers, and past students at Laurentian University in Sudbury.</p>

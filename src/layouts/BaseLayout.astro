@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import { stripBase, withBase } from "../utils/withBase";
 
 interface Props {
   title: string;
@@ -16,7 +17,7 @@ const nav = [
   { href: "/news", label: "News" },
   { href: "/contact", label: "Contact" },
 ];
-const path = Astro.url.pathname.replace(/\/$/, "") || "/";
+const path = stripBase(Astro.url.pathname);
 ---
 
 <!doctype html>
@@ -26,7 +27,7 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title} - Smart and Sustainable Mining Lab</title>
-    <link rel="icon" href="/favicon.svg" />
+    <link rel="icon" href={withBase("/favicon.svg")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -35,17 +36,17 @@ const path = Astro.url.pathname.replace(/\/$/, "") || "/";
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href="/">
+        <a class="brand" href={withBase("/")}>
           <strong>SSM - Smart and Sustainable Mining Lab</strong>
           <small>Laurentian University, Sudbury, Ontario</small>
         </a>
-        <a class="header-contact" href="/contact">Contact the lab</a>
+        <a class="header-contact" href={withBase("/contact")}>Contact the lab</a>
       </div>
       <nav aria-label="Primary">
         <div class="wrap nav-inner">
           {
             nav.map((item) => (
-              <a href={item.href} aria-current={path === item.href ? "page" : undefined}>
+              <a href={withBase(item.href)} aria-current={path === item.href ? "page" : undefined}>
                 {item.label}
               </a>
             ))

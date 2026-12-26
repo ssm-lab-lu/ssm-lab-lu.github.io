@@ -36,4 +36,6 @@ A temporary review URL was opened for this draft. It is not a public launch.
 
 The GitHub repository is https://github.com/athifashaffy/ssm-lab-website. This draft is kept separate from `bev-research`.
 
+GitHub Pages, once enabled for this repository, publishes to https://athifashaffy.github.io/ssm-lab-website/. The Pages build uses `GITHUB_PAGES=true` so links and images stay under that path.
+
 AI-assisted code. Content is drawn from public faculty pages, public funding announcements, and the 11 September 2026 team slides.
