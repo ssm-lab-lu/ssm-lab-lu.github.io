@@ -1,5 +1,5 @@
 ---
-name: RASHED CHOWDHURY, PMP®
+name: Md Rashed Azad Chowdhury
 role: MSc alumnus
 group: alumni
 order: 7
