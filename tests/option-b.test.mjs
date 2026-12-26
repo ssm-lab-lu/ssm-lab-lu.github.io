@@ -7,7 +7,7 @@ const root = resolve(import.meta.dirname, "../dist");
 const page = (path) => readFileSync(resolve(root, "." + path, "index.html"), "utf8");
 const routes = ["", "research", "people", "publications", "news", "achievements", "contact"];
 
-test("both designs keep their own routes and display Laurentian's bilingual logo alongside the lab name", () => {
+test("both designs display Laurentian's bilingual logo and Option B links its lab logo to its own home page", () => {
   const logo = readFileSync(resolve(root, "../src/assets/laurentian-university.svg"), "utf8").trim();
   assert.match(page("/"), /class="tile tile-hero"/);
   assert.match(page("/option-b/"), /mine-panorama\.webp/);
@@ -19,10 +19,11 @@ test("both designs keep their own routes and display Laurentian's bilingual logo
       assert.match(header, /href="https:\/\/laurentian\.ca\/"[^>]*aria-label="Laurentian University \/ Université Laurentienne"/);
       assert.ok(header.includes(logo), "Missing Laurentian SVG on " + slug);
       assert.match(header, /SSM - Smart and Sustainable Mining Lab/);
-      assert.doesNotMatch(html, /ssm-logo\.svg/);
-      assert.doesNotMatch(html, /ssm-lab-logo\.svg/);
     }
     assert.doesNotMatch(original, /href="\/option-b\//);
+    const header = review.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
+    assert.match(header, /<a class="lab-logo" href="\/option-b\/"[^>]*>\s*<img src="\/images\/ssm-logo\.svg#on-white"[^>]*alt="Smart and Sustainable Mining Lab"/);
+    assert.doesNotMatch(header, />SSM Lab<\/a>/);
     assert.match(review, /name="robots" content="noindex/);
     assert.equal((review.match(/aria-current="page"/g) || []).length, 1);
   }

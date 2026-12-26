@@ -50,7 +50,9 @@ const pageTitle = path === "/" ? labName + " | Laurentian University" : title + 
       <div class="wrap header-inner">
         <div class="brand">
           <LaurentianLogo />
-          <a class="lab-name" href={optionPath("/")} title="SSM - Smart and Sustainable Mining Lab">SSM Lab</a>
+          <a class="lab-logo" href={optionPath("/")} title="SSM - Smart and Sustainable Mining Lab">
+            <img src={withBase("/images/ssm-logo.svg#on-white")} width="189" height="107" alt="Smart and Sustainable Mining Lab" />
+          </a>
         </div>
         <button class="menu-toggle" hidden aria-label="Menu" aria-controls="primary" aria-expanded="false">
           <span>Menu</span><Icon name="menu" /><Icon name="close" />
