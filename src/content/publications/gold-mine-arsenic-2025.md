@@ -7,4 +7,3 @@ doi: https://doi.org/10.1016/j.jhazmat.2025.137665
 status: published
 order: 11
 ---
-Listed on the Laurentian faculty page for Ezzeddin Bakhtavar.
