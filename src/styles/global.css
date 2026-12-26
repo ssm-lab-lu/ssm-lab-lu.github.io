@@ -232,17 +232,20 @@ nav a[aria-current="page"] { color: var(--gold); }
 .person-card .person-body { display: flex; flex-direction: column; flex: 1; padding: 0.95rem 1rem 1rem; }
 .person-card h3 { margin: 0.2rem 0 0.15rem; font-size: 1.12rem; line-height: 1.25; }
 .person-card .person-affiliation { margin: 0; font-size: 0.93rem; line-height: 1.35; }
-.person-links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: auto 0 0; padding-top: 0.85rem; }
+.person-links { display: flex; flex-wrap: wrap; gap: 0.55rem; margin: auto 0 0; padding-top: 0.85rem; }
 .person-links a {
-  display: inline-block;
-  padding: 0.28rem 0.7rem;
-  border: 1px solid var(--blue);
-  color: var(--blue);
-  font-size: 0.86rem;
-  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2rem;
+  height: 2rem;
+  padding: 0;
+  border: 0;
+  background: transparent;
   text-decoration: none;
 }
-.person-links a:hover, .person-links a:focus-visible { background: var(--blue); color: #ffffff; }
+.person-links img { display: block; width: 1.7rem; height: 1.7rem; }
+.person-links a:hover, .person-links a:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
 
 .pub-year { margin-bottom: 2rem; }
 .pub-year h2 { margin-bottom: 0.4rem; }

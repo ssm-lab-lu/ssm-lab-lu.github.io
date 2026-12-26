@@ -15,7 +15,7 @@ interface Props {
 import { withBase } from "../utils/withBase";
 
 const { name, role, affiliation, photo, scholar, profile, linkedin } = Astro.props;
-const parts = name.split(" ").filter(Boolean);
+const parts = name.replace(/^Dr\.\s+/i, "").split(" ").filter(Boolean);
 const initials = `${parts[0]?.[0] ?? ""}${parts.at(-1)?.[0] ?? ""}`;
 const linkedinUrl = linkedin ?? (profile?.includes("linkedin.com") ? profile : undefined);
 ---
@@ -43,13 +43,13 @@ const linkedinUrl = linkedin ?? (profile?.includes("linkedin.com") ? profile : u
       (linkedinUrl || scholar) && (
         <p class="person-links">
           {linkedinUrl && (
-            <a href={linkedinUrl} target="_blank" rel="noopener">
-              LinkedIn
+            <a href={linkedinUrl} target="_blank" rel="noopener" aria-label={`LinkedIn profile of ${name}`}>
+              <img src={withBase("/images/linkedin.svg")} alt="" width="28" height="28" />
             </a>
           )}
           {scholar && (
-            <a href={scholar} target="_blank" rel="noopener">
-              Google Scholar
+            <a href={scholar} target="_blank" rel="noopener" aria-label={`Google Scholar profile of ${name}`}>
+              <img src={withBase("/images/google-scholar.svg")} alt="" width="28" height="28" />
             </a>
           )}
         </p>
