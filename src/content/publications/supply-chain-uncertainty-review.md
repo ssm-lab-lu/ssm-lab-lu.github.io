@@ -6,4 +6,3 @@ venue: Journal of Cleaner Production
 status: under-review
 order: 5
 ---
-Listed on slide 7 of the 11 September 2026 team deck as under review, in collaboration with UBC.
