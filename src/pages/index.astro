@@ -7,6 +7,12 @@ import { withBase } from "../utils/withBase";
 const site = await getEntry("site", "home");
 const news = (await getCollection("news")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 const achievements = (await getCollection("achievements")).sort((a, b) => a.data.order - b.data.order);
+const achievementLabels = {
+  grant: "Grant",
+  award: "Award",
+  recognition: "Recognition",
+  publication: "Publication",
+};
 const publications = (await getCollection("publications"))
   .filter((item) => item.data.status === "published")
   .sort((a, b) => b.data.year - a.data.year || a.data.order - b.data.order)
@@ -71,7 +77,7 @@ if (!site) {
       <div class="achievement-strip achievement-strip-text">
         {achievements.slice(0, 3).map((item) => (
           <article>
-            <p class="kicker">{item.data.year ?? "Listed"}</p>
+            <p class="kicker">{item.data.year ?? achievementLabels[item.data.kind]}</p>
             <h3>{item.data.title}</h3>
             <p>{item.body}</p>
           </article>

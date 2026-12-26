@@ -6,4 +6,4 @@ sourceUrl: https://www.innovation.ca/sites/default/files/2026-07/Ontario.pdf
 sourceLabel: Canada Foundation for Innovation, July 2026 Ontario listing
 order: 1
 ---
-Canada Foundation for Innovation listed the Laurentian project Smart and Sustainable Mining Infrastructure: Sensor-integrated IoT and AI Systems, with a maximum CFI contribution of $119,758.
+Laurentian's project Smart and Sustainable Mining Infrastructure: Sensor-integrated IoT and AI Systems has a maximum Canada Foundation for Innovation contribution of $119,758.
