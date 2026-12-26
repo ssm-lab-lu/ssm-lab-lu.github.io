@@ -4,7 +4,7 @@ role: MASc Researcher
 group: researchers
 order: 6
 affiliation: Laurentian University
-photo: /images/athif-shaffy.jpg
+photo: /images/athif-shaffy.svg
 profile: https://www.linkedin.com/in/athif-shaffy
 scholar: https://scholar.google.com/citations?user=rBf3x6oAAAAJ
 ---
