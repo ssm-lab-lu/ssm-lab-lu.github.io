@@ -35,6 +35,7 @@
     {"id": "chowdhury-2024", "statement": "From 2024 onward, Chowdhury's public LinkedIn lists Laurentian graduate teaching assistant work from September 2024, CROSH research assistant work from March 2025, and SSML IIoT research project lead work from June 2025 to May 2026.", "source": "https://www.linkedin.com/in/rashed-chowdhury-pmp%C2%AE-a145325a/", "status": "matched"},
     {"id": "pubs-2024", "statement": "Bakhtavar's Laurentian faculty page lists five 2024 papers, and Ben-Awuah's faculty page lists the 2024 semi-mobile IPCC paper.", "source": "https://laurentian.ca/academics/faculty-directory/EBakhtavar", "status": "matched"},
     {"id": "yar-2024", "statement": "The Sudbury Star reported that Qurbankhaton Hussain Yar arrived at Laurentian in August 2024.", "source": "https://www.thesudburystar.com/life/canada-day-a-chance-for-afghan-women-to-continue-learning-in-sudbury", "status": "matched"},
-    {"id": "acheampong-2025", "statement": "Ben-Awuah's faculty page lists Solomon Acheampong as MASc 2023. Acheampong's public LinkedIn lists PhD mine-planning work at Laurentian from January 2025.", "source": "https://laurentian.ca/academics/faculty-directory/EBenAwuah", "status": "matched"}
+    {"id": "acheampong-masc", "statement": "Ben-Awuah's faculty page lists Solomon Acheampong as MASc 2023.", "source": "https://laurentian.ca/academics/faculty-directory/EBenAwuah", "status": "matched"},
+    {"id": "acheampong-2025", "statement": "Solomon Acheampong began his PhD research at Laurentian University in September 2025.", "source": "User-supplied correction to Solomon Acheampong’s biography", "status": "matched"}
   ]
 }
