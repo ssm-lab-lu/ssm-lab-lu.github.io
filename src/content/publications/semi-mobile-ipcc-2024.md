@@ -7,4 +7,3 @@ doi: https://doi.org/10.1080/17480930.2023.2262823
 status: published
 order: 45
 ---
-Listed on the Laurentian faculty page for Eugene Ben-Awuah.

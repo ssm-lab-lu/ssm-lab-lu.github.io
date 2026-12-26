@@ -7,4 +7,3 @@ doi: https://www.nature.com/articles/s41598-026-35892-w
 status: published
 order: 8
 ---
-Listed on the Laurentian faculty page for Ezzeddin Bakhtavar.
