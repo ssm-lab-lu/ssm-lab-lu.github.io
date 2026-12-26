@@ -7,4 +7,3 @@ doi: https://doi.org/10.1016/j.jclepro.2026.149920
 status: published
 order: 3
 ---
-The 11 September 2026 slides recorded a Journal of Cleaner Production paper as accepted. The Laurentian faculty page now lists the paper as published in 2026.

@@ -7,4 +7,3 @@ doi: https://doi.org/10.1016/j.resourpol.2025.105676
 status: published
 order: 12
 ---
-Listed on the Laurentian faculty page for Ezzeddin Bakhtavar.
