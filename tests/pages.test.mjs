@@ -50,7 +50,8 @@ test("people page shows graduate and alumni portraits", () => {
   assert.match(html, /\/images\/qurban-hussain-yar\.jpg/);
   assert.match(html, /\/images\/athif-shaffy\.jpg/);
   assert.match(html, /Past students/);
-  assert.match(html, /Md Rashed Azad Chowdhury/);
+  assert.match(html, /RASHED CHOWDHURY, PMP®/);
+  assert.match(html, /Qurban K Hussain Yar/);
   assert.match(html, /\/images\/rashed-chowdhury\.jpg/);
   assert.match(html, /https:\/\/www\.linkedin\.com\/in\/solomon-acheampong-527742123/);
   assert.match(html, /https:\/\/www\.linkedin\.com\/in\/qkhy/);
