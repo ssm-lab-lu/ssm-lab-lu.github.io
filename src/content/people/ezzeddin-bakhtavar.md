@@ -1,5 +1,5 @@
 ---
-name: Dr. Ezzeddin Bakhtavar
+name: Ezzeddin Bakhtavar, PhD, PEng
 role: Research Lead
 group: leads
 order: 1

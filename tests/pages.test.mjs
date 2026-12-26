@@ -64,11 +64,11 @@ test("people page shows graduate and alumni portraits", () => {
   assert.match(html, /https:\/\/www\.linkedin\.com\/in\/athif-shaffy/);
   assert.match(html, /\/images\/linkedin\.svg/);
   assert.match(html, /\/images\/google-scholar\.svg/);
-  assert.match(html, /Dr\. Ezzeddin Bakhtavar/);
+  assert.match(html, /Ezzeddin Bakhtavar, PhD, PEng/);
   assert.match(html, /Dr\. Eugene Ben-Awuah/);
   assert.match(html, /Dr\. Ahlam Maremi/);
-  assert.match(html, /aria-label="LinkedIn profile of Dr\. Ezzeddin Bakhtavar"/);
-  assert.match(html, /aria-label="Google Scholar profile of Dr\. Ezzeddin Bakhtavar"/);
+  assert.match(html, /aria-label="LinkedIn profile of Ezzeddin Bakhtavar, PhD, PEng"/);
+  assert.match(html, /aria-label="Google Scholar profile of Ezzeddin Bakhtavar, PhD, PEng"/);
   assert.match(html, /class="avatar-initials"/);
   assert.match(html, /class="person-bio"/);
   assert.match(html, /laboratory-scale pathway toward mine-site deployment/);

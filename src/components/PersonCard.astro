@@ -15,7 +15,7 @@ interface Props {
 import { withBase } from "../utils/withBase";
 
 const { name, role, affiliation, photo, scholar, profile, linkedin, bio } = Astro.props;
-const parts = name.replace(/^Dr\.\s+/i, "").split(" ").filter(Boolean);
+const parts = name.replace(/^Dr\.\s+/i, "").split(",")[0].split(" ").filter(Boolean);
 const initials = `${parts[0]?.[0] ?? ""}${parts.at(-1)?.[0] ?? ""}`;
 const linkedinUrl = linkedin ?? (profile?.includes("linkedin.com") ? profile : undefined);
 ---
