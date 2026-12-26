@@ -36,6 +36,6 @@ A temporary review URL was opened for this draft. It is not a public launch.
 
 The GitHub repository is https://github.com/ssm-lab-lu/ssm-lab-lu.github.io. This draft is kept separate from `bev-research`.
 
-GitHub Pages publishes the review draft at https://ssm-lab-lu.github.io/. The Publish review site workflow builds the static pages and copies them to the repository root so Pages can serve them.
+GitHub Pages publishes the review draft at https://ssm-lab-lu.github.io/. The Publish review site workflow builds the static pages and deploys them with GitHub Actions.
 
 AI-assisted code. Content is drawn from public faculty pages, public funding announcements, and the 11 September 2026 team slides.
