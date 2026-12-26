@@ -24,29 +24,23 @@ if (!site) {
 ---
 
 <BaseLayout title="Home" description={site.data.intro}>
-  <section class="home-mosaic" aria-label="Lab photographs">
-    <a class="tile tile-hero" href={withBase("/research")} style={`background-image:url('${withBase("/images/campus-aerial.jpg")}')`}>
-      <div class="tile-copy">
-        <p>Laurentian University, Sudbury</p>
-        <h1>Smart and Sustainable Mining Lab</h1>
-        <span>{site.data.tagline}</span>
+  <section class="home-hero" style={`background-image:url('${withBase("/images/campus-aerial.jpg")}')`}>
+    <div class="wrap home-hero-copy">
+      <p class="kicker">Laurentian University, Sudbury</p>
+      <h1>Smart and Sustainable Mining Lab</h1>
+      <p>{site.data.tagline}</p>
+      <div class="hero-actions">
+        <a class="button button-gold" href={withBase("/research")}>See current projects</a>
+        <a class="button button-ghost" href={withBase("/people")}>Meet the research team</a>
       </div>
-    </a>
-    <a class="tile" href={withBase("/research")} style={`background-image:url('${withBase("/images/nickel-rim.jpg")}')`}>
-      <span class="tile-label">Research</span>
-    </a>
-    <a class="tile" href={withBase("/publications")} style={`background-image:url('${withBase("/images/cliff-fielding.jpg")}')`}>
-      <span class="tile-label">Publications</span>
-    </a>
-    <a class="tile" href={withBase("/people")} style={`background-image:url('${withBase("/images/bakhtavar.jpg")}')`}>
-      <span class="tile-label">People</span>
-    </a>
-    <a class="tile" href={withBase("/achievements")} style={`background-image:url('${withBase("/images/parker-building.jpg")}')`}>
-      <span class="tile-label">Achievements</span>
-    </a>
-    <a class="tile tile-wide" href={withBase("/contact")} style={`background-image:url('${withBase("/images/ramsey-lake.jpg")}')`}>
-      <span class="tile-label">Sudbury and Ramsey Lake</span>
-    </a>
+    </div>
+  </section>
+
+  <section class="wrap home-links" aria-label="Explore the lab">
+    <a href={withBase("/research")} style={`background-image:url('${withBase("/images/nickel-rim.jpg")}')`}><span>Research</span></a>
+    <a href={withBase("/publications")} style={`background-image:url('${withBase("/images/cliff-fielding.jpg")}')`}><span>Publications</span></a>
+    <a href={withBase("/achievements")} style={`background-image:url('${withBase("/images/parker-building.jpg")}')`}><span>Achievements</span></a>
+    <a href={withBase("/contact")} style={`background-image:url('${withBase("/images/ramsey-lake.jpg")}')`}><span>Contact</span></a>
   </section>
 
   <section class="section home-intro">
@@ -66,14 +60,15 @@ if (!site) {
         <h2>{site.data.labName}</h2>
         <p class="lede">{site.data.intro}</p>
         <p>{site.data.mission}</p>
-        <p><a class="text-link" href={withBase("/research")}>See current projects</a></p>
       </div>
     </div>
   </section>
 
   <section class="section band">
     <div class="wrap">
-      <h2>Recent grants, awards, and papers</h2>
+      <div class="section-head">
+        <h2>Recent grants, awards, and papers</h2>
+      </div>
       <div class="achievement-strip achievement-strip-text">
         {achievements.slice(0, 3).map((item) => (
           <article>
@@ -92,7 +87,7 @@ if (!site) {
       <img src={withBase("/images/campus-fall.jpg")} alt="Laurentian University campus in autumn" />
       <div>
         <h2>Mining research on Ramsey Lake Road</h2>
-        <p>{site.data.intro}</p>
+        <p>{site.data.mission}</p>
         <p><a class="text-link" href={withBase("/people")}>Meet the research team</a></p>
       </div>
     </div>

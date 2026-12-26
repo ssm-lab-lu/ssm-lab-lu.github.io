@@ -14,7 +14,7 @@ interface Props {
 
 import { withBase } from "../utils/withBase";
 
-const { name, role, affiliation, photo, scholar, profile, linkedin } = Astro.props;
+const { name, role, affiliation, photo, scholar, profile, linkedin, bio } = Astro.props;
 const parts = name.replace(/^Dr\.\s+/i, "").split(" ").filter(Boolean);
 const initials = `${parts[0]?.[0] ?? ""}${parts.at(-1)?.[0] ?? ""}`;
 const linkedinUrl = linkedin ?? (profile?.includes("linkedin.com") ? profile : undefined);
@@ -39,6 +39,7 @@ const linkedinUrl = linkedin ?? (profile?.includes("linkedin.com") ? profile : u
     <p class="kicker">{role}</p>
     <h3>{name}</h3>
     {affiliation && <p class="muted person-affiliation">{affiliation}</p>}
+    {bio && <p class="person-bio">{bio}</p>}
     {
       (linkedinUrl || scholar) && (
         <p class="person-links">
