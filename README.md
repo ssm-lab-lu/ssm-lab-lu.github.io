@@ -38,4 +38,6 @@ The GitHub repository is https://github.com/athifashaffy/ssm-lab-website. This d
 
 GitHub Pages, once enabled for this repository, publishes to https://athifashaffy.github.io/ssm-lab-website/. The Pages build uses `GITHUB_PAGES=true` so links and images stay under that path.
 
+To turn Pages on: open https://github.com/athifashaffy/ssm-lab-website/settings/pages, set Source to GitHub Actions, then re-run the Publish review site workflow. A built copy of the site is also on the `gh-pages` branch.
+
 AI-assisted code. Content is drawn from public faculty pages, public funding announcements, and the 11 September 2026 team slides.
