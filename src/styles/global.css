@@ -203,11 +203,23 @@ nav a[aria-current="page"] { color: var(--gold); }
 .project-feature img { width: 100%; height: 100%; min-height: 220px; object-fit: cover; }
 .project-copy, .person-body { padding: 1.1rem 1.2rem 1.2rem; }
 
-.person-card .avatar-wrap { position: relative; aspect-ratio: 4 / 5; background: var(--blue); }
+.person-card { display: flex; flex-direction: column; }
+.person-card .avatar-wrap {
+  position: relative;
+  width: 8.75rem;
+  height: 8.75rem;
+  margin: 1.2rem auto 0.15rem;
+  aspect-ratio: 1 / 1;
+  background: var(--blue);
+  overflow: hidden;
+  border-radius: 50%;
+}
 .person-card .avatar, .person-card .avatar-initials {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  object-position: center top;
+  border-radius: 50%;
 }
 .person-card .avatar { position: absolute; inset: 0; }
 .person-card .avatar-initials {
@@ -217,7 +229,20 @@ nav a[aria-current="page"] { color: var(--gold); }
   font-size: 2.4rem;
   font-weight: 700;
 }
-.person-card h3 { margin: 0.2rem 0 0.4rem; }
+.person-card .person-body { display: flex; flex-direction: column; flex: 1; padding: 0.95rem 1rem 1rem; }
+.person-card h3 { margin: 0.2rem 0 0.15rem; font-size: 1.12rem; line-height: 1.25; }
+.person-card .person-affiliation { margin: 0; font-size: 0.93rem; line-height: 1.35; }
+.person-links { display: flex; flex-wrap: wrap; gap: 0.45rem; margin: auto 0 0; padding-top: 0.85rem; }
+.person-links a {
+  display: inline-block;
+  padding: 0.28rem 0.7rem;
+  border: 1px solid var(--blue);
+  color: var(--blue);
+  font-size: 0.86rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+.person-links a:hover, .person-links a:focus-visible { background: var(--blue); color: #ffffff; }
 
 .pub-year { margin-bottom: 2rem; }
 .pub-year h2 { margin-bottom: 0.4rem; }
@@ -272,6 +297,9 @@ nav a[aria-current="page"] { color: var(--gold); }
     grid-template-columns: 1fr;
   }
   .header-inner { flex-direction: column; align-items: flex-start; }
+}
+@media (max-width: 900px) and (min-width: 561px) {
+  .people-grid { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
   .home-mosaic { grid-template-columns: 1fr; grid-template-rows: none; }
