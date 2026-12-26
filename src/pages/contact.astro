@@ -17,16 +17,20 @@ if (!site) {
   </section>
   <section class="section">
     <div class="wrap contact-layout">
-      <div>
-        <h2>Dr. Ezzeddin Bakhtavar</h2>
-        <p>Research lead, Smart and Sustainable Mining Lab</p>
-        <p><a href={`mailto:${site.data.contactEmail}`}>{site.data.contactEmail}</a></p>
-        <p>{site.data.contactPhone}</p>
-        <p>Office {site.data.office}</p>
-        <p>{site.data.address}</p>
-        <h2>Industry and research partners</h2>
-        <p>The lab welcomes conversation with mining equipment manufacturers, operators, and applied-research partners on intelligent mining systems, electrification safety, and critical-mineral supply chains.</p>
-        <p>Graduate inquiries can be sent to the research lead. Please include your program of interest and a short note on the research theme you want to pursue.</p>
+      <div class="contact-card">
+        <div class="contact-block">
+          <h2>Dr. Ezzeddin Bakhtavar</h2>
+          <p>Research lead, Smart and Sustainable Mining Lab</p>
+          <p><a href={`mailto:${site.data.contactEmail}`}>{site.data.contactEmail}</a></p>
+          <p>{site.data.contactPhone}</p>
+          <p>Office {site.data.office}</p>
+          <p>{site.data.address}</p>
+        </div>
+        <div class="contact-block">
+          <h2>Industry and research partners</h2>
+          <p>The lab welcomes conversation with mining equipment manufacturers, operators, and applied-research partners on intelligent mining systems, electrification safety, and critical-mineral supply chains.</p>
+          <p>Graduate inquiries can be sent to the research lead. Please include your program of interest and a short note on the research theme you want to pursue.</p>
+        </div>
       </div>
       <img src={withBase("/images/campus-fall.jpg")} alt="Laurentian University campus" />
     </div>

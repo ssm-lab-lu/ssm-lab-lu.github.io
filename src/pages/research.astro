@@ -21,11 +21,15 @@ const projects = (await getCollection("projects")).sort((a, b) => a.data.order -
           <div class="project-copy">
             <p class="kicker">{project.data.theme}</p>
             <h2>{project.data.title}</h2>
-            <p><strong>Lead:</strong> {project.data.lead}</p>
-            <p><span class="status">{project.data.status}</span></p>
-            <p><strong>Problem:</strong> {project.data.problem}</p>
-            <p><strong>Goal:</strong> {project.data.goal}</p>
-            <p><strong>Output:</strong> {project.data.output}</p>
+            <p class="project-meta">
+              <span class="status">{project.data.status}</span>
+              <span class="muted">Lead: {project.data.lead}</span>
+            </p>
+            <div class="project-points">
+              <p><strong>Problem</strong>{project.data.problem}</p>
+              <p><strong>Goal</strong>{project.data.goal}</p>
+              <p><strong>Output</strong>{project.data.output}</p>
+            </div>
             <p>{project.body}</p>
           </div>
         </article>
