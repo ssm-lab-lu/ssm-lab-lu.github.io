@@ -89,10 +89,13 @@ test("homepage recent papers include full citations", () => {
   assert.match(html, /https:\/\/doi\.org\/10\.1007\/s42461-026-01640-x/);
 });
 
-test("achievements page uses a timeline without stock photos", () => {
+test("achievements page uses a card grid without stock photos", () => {
   const html = readFileSync(resolve(dist, "achievements/index.html"), "utf8");
-  assert.match(html, /achievement-timeline/);
+  assert.match(html, /achievement-grid/);
+  assert.match(html, /achievement-card/);
   assert.match(html, /Dr\. Ezzeddin Bakhtavar/);
+  assert.match(html, /NSERC Discovery Development Grant/);
+  assert.match(html, /IAMGOLD President/);
   assert.doesNotMatch(html, /\$119,758/);
   assert.doesNotMatch(html, /cliff-fielding\.jpg/);
   assert.doesNotMatch(html, /parker-building\.jpg/);

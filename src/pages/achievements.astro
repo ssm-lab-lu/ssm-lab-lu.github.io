@@ -21,16 +21,19 @@ const labels = {
   </section>
   <section class="section">
     <div class="wrap">
-      <ol class="achievement-timeline">
+      <div class="achievement-grid">
         {achievements.map((item) => (
-          <li>
-            <p class="kicker">{labels[item.data.kind]}{item.data.year ? `, ${item.data.year}` : ""}</p>
+          <article class="achievement-card">
+            <div class="achievement-card-top">
+              <span class="tile-label achievement-kind">{labels[item.data.kind]}</span>
+              {item.data.year && <p class="achievement-year">{item.data.year}</p>}
+            </div>
             <h2>{item.data.title}</h2>
             <p>{item.body}</p>
-            <p><a href={item.data.sourceUrl}>{item.data.sourceLabel}</a></p>
-          </li>
+            <p><a class="text-link" href={item.data.sourceUrl}>{item.data.sourceLabel}</a></p>
+          </article>
         ))}
-      </ol>
+      </div>
     </div>
   </section>
 </BaseLayout>
