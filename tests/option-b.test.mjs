@@ -19,7 +19,8 @@ test("each design pairs Laurentian's bilingual logo with the same SSML logo link
       const header = html.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
       assert.match(header, /href="https:\/\/laurentian\.ca\/"[^>]*aria-label="Laurentian University \/ Université Laurentienne"/);
       assert.ok(header.includes(logo), "Missing Laurentian SVG on " + slug);
-      assert.match(header, /SSM - Smart and Sustainable Mining Lab/);
+      assert.match(header, /title="SSML - Smart and Sustainable Mining Lab"/);
+      assert.doesNotMatch(html, /\bSSM\b/);
       assert.ok(header.indexOf(logo) < header.indexOf('class="lab-logo"'));
       const lab = header.match(/<a class="lab-logo" href="([^"]+)"[^>]*>\s*<img [^>]*src="(\/_astro\/ssml\.[^"]+\.webp)"[^>]*alt="SSML [^"]*Mining Laboratory"/);
       assert.ok(lab, "Missing lab logo on " + home + slug);

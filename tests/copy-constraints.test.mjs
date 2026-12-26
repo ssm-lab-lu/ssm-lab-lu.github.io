@@ -40,10 +40,10 @@ test("public site copy does not use em dashes", () => {
   assert.equal(text.includes("—"), false, "em dash found in site source");
 });
 
-test("site brand uses a hyphen and keeps the lab name", () => {
-  const layout = readFileSync(resolve(root, "src/layouts/BaseLayout.astro"), "utf8");
-  assert.match(layout, /SSM - Smart and Sustainable Mining Lab/);
-  assert.equal(layout.includes("SSM Lab:"), false);
+test("the campus header and browser icon use SSML", () => {
+  const home = readFileSync(resolve(root, "dist/index.html"), "utf8");
+  assert.match(home, /<strong>SSML - Smart and Sustainable Mining Lab<\/strong>/);
+  assert.match(readFileSync(resolve(root, "dist/favicon.svg"), "utf8"), />SSML<\/text>/);
 });
 
 test("public site copy does not explain where facts were sourced", () => {

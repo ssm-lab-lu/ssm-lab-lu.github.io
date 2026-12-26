@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 import labLogo from "../assets/ssml.png";
 import LaurentianLogo from "./LaurentianLogo.astro";
+import { labTitle } from "../utils/branding";
 
 interface Props { home: string }
 const { home } = Astro.props;
@@ -9,7 +10,7 @@ const { home } = Astro.props;
 
 <div class="header-logos">
   <LaurentianLogo />
-  <a class="lab-logo" href={home} title="SSM - Smart and Sustainable Mining Lab">
+  <a class="lab-logo" href={home} title={labTitle}>
     <Image src={labLogo} width={600} quality={98} loading="eager" alt="SSML – Smart & Sustainable Mining Laboratory" />
   </a>
 </div>

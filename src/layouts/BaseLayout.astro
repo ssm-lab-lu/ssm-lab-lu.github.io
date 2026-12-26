@@ -2,6 +2,7 @@
 import "../styles/global.css";
 import HeaderLogos from "../components/HeaderLogos.astro";
 import Icon from "../option-b/Icon.astro";
+import { labTitle } from "../utils/branding";
 import { stripBase, withBase } from "../utils/withBase";
 
 interface Props {
@@ -29,7 +30,7 @@ const path = stripBase(Astro.url.pathname);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
     <title>{title} - Smart and Sustainable Mining Lab</title>
-    <link rel="icon" href={withBase("/favicon.svg")} />
+    <link rel="icon" href={withBase("/favicon.svg?v=ssml")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700;800&display=swap" rel="stylesheet" />
@@ -40,7 +41,7 @@ const path = stripBase(Astro.url.pathname);
       <div class="wrap header-inner">
         <HeaderLogos home={withBase("/")} />
         <a class="brand" href={withBase("/")}>
-          <strong>SSM - Smart and Sustainable Mining Lab</strong>
+          <strong>{labTitle}</strong>
           <small>Laurentian University, Sudbury, Ontario</small>
         </a>
         <a class="header-contact" href={withBase("/contact")} aria-label="Contact the lab">
