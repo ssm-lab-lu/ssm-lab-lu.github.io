@@ -1,5 +1,5 @@
 ---
-name: Qurban Hussain Yar
+name: Qurban K Hussain Yar
 role: MASc Researcher
 group: researchers
 order: 5

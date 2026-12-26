@@ -8,21 +8,16 @@ interface Props {
   scholar?: string;
   profile?: string;
   orcid?: string;
-  bio: string;
+  linkedin?: string;
+  bio?: string;
 }
 
 import { withBase } from "../utils/withBase";
 
-const { name, role, affiliation, email, photo, scholar, profile, orcid, bio } = Astro.props;
+const { name, role, affiliation, photo, scholar, profile, linkedin } = Astro.props;
 const parts = name.split(" ").filter(Boolean);
 const initials = `${parts[0]?.[0] ?? ""}${parts.at(-1)?.[0] ?? ""}`;
-const profileLabel = profile?.includes("linkedin.com")
-  ? "LinkedIn"
-  : profile?.includes("github.com")
-    ? "GitHub"
-    : profile?.includes("laurentian.ca")
-      ? "Laurentian profile"
-      : "Profile";
+const linkedinUrl = linkedin ?? (profile?.includes("linkedin.com") ? profile : undefined);
 ---
 
 <article class="person-card">
@@ -34,6 +29,7 @@ const profileLabel = profile?.includes("linkedin.com")
           class="avatar"
           src={withBase(photo)}
           alt={`Portrait of ${name}`}
+          loading="lazy"
           onerror="this.remove()"
         />
       )
@@ -42,13 +38,22 @@ const profileLabel = profile?.includes("linkedin.com")
   <div class="person-body">
     <p class="kicker">{role}</p>
     <h3>{name}</h3>
-    {affiliation && <p class="muted">{affiliation}</p>}
-    <p>{bio}</p>
-    <p class="meta-links">
-      {email && <a href={`mailto:${email}`}>{email}</a>}
-      {profile && <a href={profile}>{profileLabel}</a>}
-      {scholar && <a href={scholar}>Google Scholar</a>}
-      {orcid && <a href={orcid}>ORCID</a>}
-    </p>
+    {affiliation && <p class="muted person-affiliation">{affiliation}</p>}
+    {
+      (linkedinUrl || scholar) && (
+        <p class="person-links">
+          {linkedinUrl && (
+            <a href={linkedinUrl} target="_blank" rel="noopener">
+              LinkedIn
+            </a>
+          )}
+          {scholar && (
+            <a href={scholar} target="_blank" rel="noopener">
+              Google Scholar
+            </a>
+          )}
+        </p>
+      )
+    }
   </div>
 </article>
