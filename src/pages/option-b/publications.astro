@@ -1,0 +1,89 @@
+---
+import { getCollection } from "astro:content";
+import BaseLayout from "../../option-b/Layout.astro";
+import Icon from "../../option-b/Icon.astro";
+import Paper from "../../option-b/Paper.astro";
+
+const publications = (await getCollection("publications")).sort(
+  (a, b) => b.data.year - a.data.year || a.data.order - b.data.order,
+);
+const years = [...new Set(publications.map(item => item.data.year))];
+const labels = {
+  published: "Published",
+  accepted: "Accepted",
+  "under-review": "Under review",
+  "accepted-abstract": "Accepted abstract",
+};
+---
+<BaseLayout title="Publications" banner="cliff-fielding.jpg" description="Find journal papers, manuscripts under review and conference abstracts by members of the Smart and Sustainable Mining Lab.">
+  <p slot="intro">Journal articles, conference abstracts and manuscripts under review.</p>
+  <div class="wrap section publications">
+    <form role="search" class="filters" hidden>
+      <label class="search">
+        <span class="sr-only">Search by title, author, journal or DOI</span>
+        <Icon name="search" />
+        <input type="search" name="query" placeholder="Title, author, journal or DOI" />
+      </label>
+      <label>
+        <span class="sr-only">Year</span>
+        <select name="year">
+          <option value="">All years</option>
+          {years.map(year => <option value={year}>{year}</option>)}
+        </select>
+      </label>
+      <label>
+        <span class="sr-only">Publication status</span>
+        <select name="status">
+          <option value="">All statuses</option>
+          {Object.entries(labels).map(([value, label]) => <option value={value}>{label}</option>)}
+        </select>
+      </label>
+      <button type="reset">Clear filters</button>
+      <p role="status" class="count"></p>
+    </form>
+    {years.map(year => (
+      <section class="pub-year" data-year={year}>
+        <h2>{year}</h2>
+        <div>
+          {publications.filter(item => item.data.year === year).map(paper => (
+            <Paper paper={paper} statusLabel={labels[paper.data.status]} />
+          ))}
+        </div>
+      </section>
+    ))}
+  </div>
+</BaseLayout>
+<script>
+  const form = document.querySelector<HTMLFormElement>(".filters")!;
+  const count = form.querySelector(".count")!;
+  const years = document.querySelectorAll<HTMLElement>(".pub-year");
+  function normalize(value: string) {
+    return value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "").replace(/\s+/g, " ");
+  }
+  const publications = Array.from(document.querySelectorAll<HTMLElement>(".paper"), paper => ({
+    paper,
+    text: normalize(paper.textContent ?? ""),
+    year: paper.closest<HTMLElement>(".pub-year")!.dataset.year,
+  }));
+  function filter() {
+    const data = new FormData(form);
+    const query = normalize(String(data.get("query"))).trim().split(" ");
+    const selectedYear = data.get("year");
+    const status = data.get("status");
+    let total = 0;
+    for (const { paper, text, year } of publications) {
+      paper.hidden = Boolean((selectedYear && selectedYear !== year) ||
+        (status && status !== paper.dataset.status) || !query.every(word => text.includes(word)));
+      if (!paper.hidden) total++;
+    }
+    years.forEach(year => { year.hidden = !year.querySelector(".paper:not([hidden])"); });
+    count.textContent = total ? total + (total === 1 ? " result" : " results") :
+      "No results. Try a different search or clear the filters.";
+  }
+  form.hidden = false;
+  form.addEventListener("input", filter);
+  form.addEventListener("submit", event => event.preventDefault());
+  form.addEventListener("reset", () => requestAnimationFrame(filter));
+  window.addEventListener("pageshow", filter);
+  filter();
+</script>

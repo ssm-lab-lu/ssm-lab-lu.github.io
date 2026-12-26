@@ -1,0 +1,42 @@
+---
+import { optionPath } from "../../option-b/paths";
+import { getEntry } from "astro:content";
+import BaseLayout from "../../option-b/Layout.astro";
+import Icon from "../../option-b/Icon.astro";
+import { withBase } from "../../utils/withBase";
+
+const site = await getEntry("site", "home");
+const lead = await getEntry("people", "ezzeddin-bakhtavar");
+if (!site || !lead) throw new Error("Missing contact information");
+const { contactEmail, contactPhone, address, office } = site.data;
+const phone = contactPhone.replace(/ext\.?/i, ";ext=").replace(/[()\s-]/g, "");
+const email = "mailto:" + contactEmail;
+---
+<BaseLayout title="Contact the lab" banner="ramsey-lake.jpg" description="Contact Dr. Ezzeddin Bakhtavar at Laurentian University in Sudbury about graduate study, research partnerships and lab visits.">
+  <div class="wrap section contact-layout">
+    <section class="contact-info">
+      {lead.data.photo && <img width="110" height="110" src={withBase(lead.data.photo)} alt={"Portrait of " + lead.data.name} />}
+      <p class="kicker">{lead.data.role}</p>
+      <h2>{lead.data.name}</h2>
+      <p>{lead.data.affiliation}</p>
+      <address>
+        <a href={email}>{contactEmail}</a>
+        <a href={"tel:" + phone}>{contactPhone}</a>
+        <p>Office {office}<br/>{address}</p>
+      </address>
+      <a class="text-link" href={"https://www.google.com/maps/search/?api=1&query=" + encodeURIComponent("Laurentian University, " + address)}>View campus map <Icon name="external" size={17} /></a>
+    </section>
+    <div class="inquiries">
+      <section id="graduate">
+        <h2>Graduate research</h2>
+        <p>Interested in an MASc or PhD? Tell us which program you’re considering and which <a href={optionPath("/research")}>research area</a> you’d like to explore.</p>
+        <a class="text-link" href={email + "?subject=Graduate%20research%20inquiry"}>Email about graduate study <Icon name="mail" /></a>
+      </section>
+      <section id="collaboration">
+        <h2>Research partnerships</h2>
+        <p>We welcome inquiries from mine operators, equipment manufacturers and research groups. Describe the mining challenge you’re working on and how you’d like to collaborate.</p>
+        <a class="text-link" href={email + "?subject=Research%20collaboration"}>Discuss a collaboration <Icon name="mail" /></a>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

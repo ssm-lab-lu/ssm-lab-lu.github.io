@@ -1,0 +1,44 @@
+---
+import { optionPath } from "./paths";
+import type { CollectionEntry } from "astro:content";
+import { withBase } from "../utils/withBase";
+import Icon from "./Icon.astro";
+interface Props {
+  person: CollectionEntry<"people">;
+  projects: CollectionEntry<"reviewProjects">[];
+}
+
+const { person, projects } = Astro.props;
+const { name, role, affiliation, photo, scholar, profile, linkedin, email, orcid } = person.data;
+const parts = name.replace(/^(Dr\.|Md)\s+/i, "").split(",")[0].split(" ").filter(Boolean);
+const initials = (parts[0]?.[0] ?? "") + (parts.at(-1)?.[0] ?? "");
+const linkedinUrl = linkedin ?? (profile?.includes("linkedin.com") ? profile : undefined);
+---
+<article class="person-card" id={person.id}>
+  <div class="avatar-wrap">
+    <div class="avatar-initials" aria-hidden="true">{initials}</div>
+    {photo && <img class="avatar" src={withBase(photo)} alt={"Portrait of " + name} loading="lazy" onerror="this.remove()" />}
+  </div>
+  <p class="kicker">{role}</p>
+  <h3>{name}</h3>
+  {affiliation && <p class="affiliation">{affiliation}</p>}
+  {person.body && <details open={person.data.group === "researchers"}><summary>Biography</summary><p class="person-bio">{person.body}</p></details>}
+  {projects.map(project => (
+    <a class="text-link" href={optionPath("/research/#" + project.id)}>{project.data.theme} project <Icon name="arrow" size={16} /></a>
+  ))}
+  <div class="person-links">
+    {email && <a href={"mailto:" + email} aria-label={"Email " + name} title={email}><Icon name="mail" size={23} /></a>}
+    {linkedinUrl && (
+      <a href={linkedinUrl} aria-label={"LinkedIn profile of " + name}>
+        <img src={withBase("/images/linkedin.svg")} alt="" width="24" height="24" />
+      </a>
+    )}
+    {scholar && (
+      <a href={scholar} aria-label={"Google Scholar profile of " + name}>
+        <img src={withBase("/images/google-scholar.svg")} alt="" width="24" height="24" />
+      </a>
+    )}
+    {profile && profile !== linkedinUrl && <a href={profile}>Profile <Icon name="external" size={14}/></a>}
+    {orcid && <a href={orcid}>ORCID <Icon name="external" size={14}/></a>}
+  </div>
+</article>

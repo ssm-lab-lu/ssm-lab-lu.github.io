@@ -1,0 +1,122 @@
+---
+import "@fontsource-variable/public-sans";
+import "@fontsource-variable/source-serif-4/standard.css";
+import "./mining.css";
+import { optionPath } from "./paths";
+import { getEntry } from "astro:content";
+import Icon from "./Icon.astro";
+import { stripBase, withBase } from "../utils/withBase";
+
+interface Props {
+  title: string;
+  description?: string;
+  banner?: string;
+}
+const site = await getEntry("site", "home");
+if (!site) throw new Error("Missing site settings");
+const { labName, contactEmail, address, footer } = site.data;
+const { title, description = site.data.intro, banner } = Astro.props;
+const nav = [
+  { href: "/", label: "Home" },
+  { href: "/research", label: "Research" },
+  { href: "/people", label: "People" },
+  { href: "/publications", label: "Publications" },
+  { href: "/achievements", label: "Achievements" },
+  { href: "/news", label: "News" },
+  { href: "/contact", label: "Contact" },
+];
+const path = stripBase(Astro.url.pathname).replace(/^\/option-b/, "") || "/";
+const pageTitle = path === "/" ? labName + " | Laurentian University" : title + " | " + labName;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <meta name="description" content={description} />
+    <title>{pageTitle}</title>
+    <link rel="icon" href={withBase("/favicon.svg")} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content={new URL(withBase("/images/mine-panorama.webp"), "https://ssm-lab-lu.github.io")} />
+    <link rel="canonical" href={new URL(optionPath(path), "https://ssm-lab-lu.github.io")} />
+  </head>
+  <body class="mining">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+      <div class="wrap header-inner">
+        <a class="brand" href={optionPath("/")} title="SSM - Smart and Sustainable Mining Lab">
+          <img width="132" height="75" src={withBase("/images/ssm-logo.svg#on-white")} alt="Smart and Sustainable Mining" />
+          <span class="university">Laurentian<br />University</span>
+        </a>
+        <button class="menu-toggle" hidden aria-controls="primary" aria-expanded="false">
+          Menu <Icon name="menu" /><Icon name="close" />
+        </button>
+        <nav aria-label="Primary" id="primary">
+          {nav.map(item => (
+            <a class:list={{button: item.href === "/contact"}} href={optionPath(item.href)} aria-current={path === item.href ? "page" : undefined}>
+              {item.label}
+              {item.href === "/contact" && <Icon name="arrow" size={18} />}
+            </a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main id="content">
+      {banner && (
+        <header class="page-hero">
+          <img src={withBase("/images/" + banner)} alt="" fetchpriority="high" />
+          <div class="wrap">
+            <p class="eyebrow">{labName}</p>
+            <h1>{title}</h1>
+            <slot name="intro" />
+          </div>
+        </header>
+      )}
+      <slot />
+    </main>
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-grid">
+          <img class="lab-logo" src={withBase("/images/ssm-logo.svg")} width="178" height="101" alt="Smart and Sustainable Mining" loading="lazy" />
+          <div>
+            <a class="footer-name" href={optionPath("/")}>{labName}</a>
+            <p><a href="https://laurentian.ca/">Laurentian University <Icon name="external" size={14}/></a></p>
+            <address>{address}</address>
+          </div>
+          <nav aria-label="Footer">
+            {nav.slice(1).map(item => <a href={optionPath(item.href)}>{item.label}</a>)}
+          </nav>
+        </div>
+        <div class="footer-base">
+          <small>{footer}</small>
+          <a href={"mailto:" + contactEmail}>{contactEmail}</a>
+          <details>
+            <summary>Image credits</summary>
+            <p>Laurentian University supplied the campus aerial views. Wikimedia Commons contributors photographed the Cliff Fielding Building, Parker Building and Ramsey Lake. P199 photographed Nickel Rim South Mine (<a href="https://creativecommons.org/licenses/by-sa/3.0/">CC BY-SA 3.0</a>). The open-pit panorama and research drawings are AI-generated illustrations.</p>
+          </details>
+        </div>
+      </div>
+    </footer>
+    <script>
+      const toggle = document.querySelector<HTMLButtonElement>(".menu-toggle")!;
+      toggle.hidden = false;
+      function setMenu(open: boolean) {
+        toggle.setAttribute("aria-expanded", String(open));
+      }
+      toggle.addEventListener("click", () => setMenu(toggle.getAttribute("aria-expanded") !== "true"));
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && toggle.getAttribute("aria-expanded") === "true") {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
+      document.querySelector(".site-header")!.addEventListener("focusout", (event) => {
+        if (event instanceof FocusEvent && event.relatedTarget instanceof Node &&
+            !toggle.parentElement?.contains(event.relatedTarget)) setMenu(false);
+      });
+    </script>
+  </body>
+</html>

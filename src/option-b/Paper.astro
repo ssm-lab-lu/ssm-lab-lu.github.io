@@ -1,0 +1,25 @@
+---
+import type { CollectionEntry } from "astro:content";
+import Icon from "./Icon.astro";
+interface Props {
+  paper: CollectionEntry<"publications">;
+  statusLabel?: string;
+}
+const { paper, statusLabel } = Astro.props;
+const { title, venue, doi, status, citation } = paper.data;
+// Entries without an author list (abstracts and manuscripts) keep the original citation only.
+const authors = citation.match(/^(.+?) \((?:Accepted )?\d{4}\)\./)?.[1];
+---
+<article class="paper" data-status={status} id={paper.id}>
+  <div class="paper-meta">
+    <span>{venue}</span>
+    {statusLabel && status !== "published" && <strong class="status">{statusLabel}</strong>}
+  </div>
+  <h3>{doi ? <a href={doi}>{title} <Icon name="external" size={17} /></a> : title}</h3>
+  {authors && <p class="authors">{authors}</p>}
+  <details>
+    <summary>Full citation</summary>
+    <p>{citation}</p>
+    {doi && <a href={doi}>{doi}</a>}
+  </details>
+</article>

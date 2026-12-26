@@ -1,0 +1,40 @@
+---
+import { optionPath } from "../../option-b/paths";
+import { getCollection } from "astro:content";
+import BaseLayout from "../../option-b/Layout.astro";
+import Icon from "../../option-b/Icon.astro";
+import ResearchArt from "../../option-b/ResearchArt.astro";
+
+const projects = (await getCollection("reviewProjects")).sort((a, b) => a.data.order - b.data.order);
+const people = new Set((await getCollection("people")).map(person => person.id));
+---
+<BaseLayout title="Research" banner="nickel-rim.jpg" description="Explore the lab’s projects in mine planning, ore dilution monitoring, battery safety and critical mineral supply chains.">
+  <div class="wrap">
+    <nav class="subnav" aria-label="Research areas">
+      {projects.map(project => <a href={"#" + project.id}>{project.data.theme}</a>)}
+    </nav>
+    {projects.map(project => (
+      <article class="project" id={project.id}>
+        <div class="project-art"><ResearchArt project={project} /></div>
+        <div>
+          <div class="paper-meta">{project.data.theme}<span class="status">{project.data.status}</span></div>
+          <h2>{project.data.title}</h2>
+          <div class="lead">
+            Project lead
+            {project.data.person && people.has(project.data.person)
+              ? <a href={optionPath("/people/#" + project.data.person)}>{project.data.lead}</a>
+              : <strong>{project.data.lead}</strong>}
+          </div>
+          <p>{project.data.problem} {project.data.goal}</p>
+          <p>{project.data.output} {project.body}</p>
+        </div>
+      </article>
+    ))}
+  </div>
+  <div class="band">
+    <div class="wrap section section-heading">
+      <h2>Research collaborations</h2>
+      <a class="button" href={optionPath("/contact/#collaboration")}>Discuss a project <Icon name="arrow" /></a>
+    </div>
+  </div>
+</BaseLayout>

@@ -1,0 +1,43 @@
+---
+import { withBase } from "../utils/withBase";
+import Icon from "./Icon.astro";
+const scenes = [
+  { image: "mine-panorama.webp", alt: "Illustration of a loaded haul truck on a bench in an open-pit mine" },
+  { image: "nickel-rim.jpg", alt: "Nickel Rim South Mine in Greater Sudbury" },
+  { image: "campus-aerial.jpg", alt: "Laurentian University campus on Ramsey Lake in Sudbury" },
+];
+---
+<div class="scenes">
+  {scenes.map((scene, index) => (
+    <img src={withBase("/images/" + scene.image)} alt={scene.alt} hidden={index !== 0}
+      fetchpriority={index === 0 ? "high" : "low"} loading={index === 0 ? "eager" : "lazy"} />
+  ))}
+</div>
+<div class="wrap gallery-wrap" hidden>
+  <div class="gallery" role="group" aria-label="Mining and campus images">
+    <span class="sr-only" aria-live="polite"></span>
+    <div class="counter" aria-hidden="true">
+      <span class="current">01</span>
+      <span class="progress"></span>
+      <span>0{scenes.length}</span>
+    </div>
+    <button aria-label="Previous image"><Icon name="previous" /></button>
+    <button aria-label="Next image"><Icon name="next" /></button>
+  </div>
+</div>
+<script>
+  const gallery = document.querySelector<HTMLElement>(".gallery-wrap")!;
+  const images = document.querySelectorAll<HTMLImageElement>(".scenes img");
+  const buttons = gallery.querySelectorAll("button");
+  gallery.hidden = false;
+  let index = 0;
+  function advance(step: number) {
+    index = (index + step + images.length) % images.length;
+    images.forEach((image, i) => { image.hidden = index !== i; });
+    gallery.querySelector(".sr-only")!.textContent = images[index].alt;
+    gallery.querySelector(".current")!.textContent = String(index + 1).padStart(2, "0");
+    gallery.style.setProperty("--position", ((index + 1) / images.length * 100) + "%");
+  }
+  buttons[0].addEventListener("click", () => advance(-1));
+  buttons[1].addEventListener("click", () => advance(1));
+</script>

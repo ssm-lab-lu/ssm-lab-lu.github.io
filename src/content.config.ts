@@ -33,6 +33,24 @@ const projects = defineCollection({
   }),
 });
 
+const reviewProjects = defineCollection({
+  loader: glob({ pattern: "**/*.md", base: "./src/option-b/projects" }),
+  schema: z.object({
+    title: z.string(),
+    lead: z.string(),
+    person: z.string().optional(),
+    theme: z.string(),
+    summary: z.string().optional(),
+    illustration: z.enum(["planning", "sensing", "battery", "supply"]).optional(),
+    status: z.string(),
+    order: z.number(),
+    problem: z.string(),
+    goal: z.string(),
+    output: z.string(),
+    image: z.string().optional(),
+  }),
+});
+
 const publications = defineCollection({
   loader: glob({ pattern: "**/*.md", base: "./src/content/publications" }),
   schema: z.object({
@@ -85,4 +103,4 @@ const site = defineCollection({
   }),
 });
 
-export const collections = { people, projects, publications, news, achievements, site };
+export const collections = { people, projects, reviewProjects, publications, news, achievements, site };

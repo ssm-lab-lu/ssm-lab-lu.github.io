@@ -1,0 +1,27 @@
+---
+import { withBase } from "../utils/withBase";
+import type { CollectionEntry } from "astro:content";
+interface Props { project: CollectionEntry<"reviewProjects"> }
+const { illustration, image } = Astro.props.project.data;
+---
+{image ? (
+  <img class="project-photo" src={withBase(image)} alt="" loading="lazy" />
+) : illustration && (
+  <span class={"illustration " + illustration} aria-hidden="true"></span>
+)}
+
+<style>
+  .illustration, .project-photo {
+    display: block;
+    width: 100%;
+    aspect-ratio: 7 / 4;
+    object-fit: cover;
+  }
+  .illustration {
+    background: url("/images/research-areas.webp") left top / 200% 200% no-repeat;
+    mix-blend-mode: multiply;
+  }
+  .sensing { background-position: right top; }
+  .battery { background-position: left bottom; }
+  .supply { background-position: right bottom; }
+</style>

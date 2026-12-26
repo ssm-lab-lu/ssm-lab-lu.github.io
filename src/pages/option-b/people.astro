@@ -1,0 +1,31 @@
+---
+import { optionPath } from "../../option-b/paths";
+import { getCollection } from "astro:content";
+import BaseLayout from "../../option-b/Layout.astro";
+import PersonCard from "../../option-b/PersonCard.astro";
+import Icon from "../../option-b/Icon.astro";
+
+const people = (await getCollection("people")).sort((a, b) => a.data.order - b.data.order);
+const projects = await getCollection("reviewProjects");
+const groups = [
+  { key: "leads", label: "Research leads" },
+  { key: "researchers", label: "Graduate researchers" },
+  { key: "alumni", label: "Past students" },
+].map(group => ({ ...group, members: people.filter(person => person.data.group === group.key) }))
+ .filter(group => group.members.length);
+---
+<BaseLayout title="People" banner="parker-building.jpg" description="Meet the research leads, graduate researchers and alumni of the Smart and Sustainable Mining Lab at Laurentian University.">
+  <div class="wrap section">
+    {groups.map(group => (
+      <section class="team-group" id={group.key}>
+        <h2>{group.label}</h2>
+        <div class="people-grid">
+          {group.members.map(person => (
+            <PersonCard person={person} projects={projects.filter(p => p.data.person === person.id)} />
+          ))}
+        </div>
+      </section>
+    ))}
+    <a class="text-link" href={optionPath("/contact/#graduate")}>Ask about graduate research <Icon name="arrow" /></a>
+  </div>
+</BaseLayout>

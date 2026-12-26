@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="823 1395 189 107" id="on-white" role="img" aria-labelledby="title">
+  <title id="title">Smart and Sustainable Mining</title>
+  <style>
+    svg { color: #fff; }
+    #on-white:target { color: #082b4c; }
+    #on-white:target .traces { stroke: #608733; stroke-width: 1.65; }
+    #on-white:target .leaf { stroke: #799e34; stroke-width: .65; }
+  </style>
+  <defs>
+    <linearGradient id="green" x1="0" y1="0" x2=".92" y2=".7">
+      <stop stop-color="#fcf489"/>
+      <stop offset=".52" stop-color="#c0dc5c"/>
+      <stop offset="1" stop-color="#6ba537"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#fff17c"/>
+      <stop offset=".31" stop-color="#f69d21"/>
+      <stop offset=".78" stop-color="#ffc13b"/>
+      <stop offset="1" stop-color="#fff297"/>
+    </linearGradient>
+    <linearGradient id="ribbon" x1="0" y1="0" x2="1" y2="0">
+      <stop stop-color="#8cab43"/>
+      <stop offset=".25" stop-color="#ffd650"/>
+      <stop offset=".58" stop-color="#ffae29"/>
+      <stop offset="1" stop-color="#5d932d"/>
+    </linearGradient>
+  </defs>
+  <!-- The leaf, circuitry and mountain trace the mark on the lab's Mining Week poster. -->
+  <g class="traces" fill="none" stroke="url(#green)" stroke-width="1.28" stroke-linecap="round">
+    <path d="M831 1472Q842 1490 876 1491M832 1458Q829 1497 896 1490M839 1442C840 1454 843 1443 842 1463S854 1488 869 1489M848 1430V1464Q848 1483 868 1488M861 1438L854 1445V1468Q854 1482 866 1486M866 1451Q855 1468 864 1481M848 1451L842 1456"/>
+    <circle cx="829" cy="1470.5" r="2.5"/>
+    <circle cx="832.3" cy="1455" r="3.2"/>
+    <circle cx="839" cy="1439.3" r="2.7"/>
+    <circle cx="848.2" cy="1427.3" r="3"/>
+    <circle cx="861.7" cy="1435.2" r="3.1" stroke="#e6bb54"/>
+    <circle cx="866" cy="1448.3" r="2.6" stroke="#e6bb54"/>
+  </g>
+  <path class="leaf" fill="url(#green)" d="M875 1446C865 1429 879 1406 906 1398Q906 1434 879 1442Q883 1428 896 1411Q878 1428 875 1446Z"/>
+  <path fill="url(#gold)" d="M870 1486C854 1475 866 1456 888 1446L916 1429L905 1441Q919 1440 932 1445Q910 1442 885 1453C868 1460 859 1473 870 1486Z"/>
+  <path fill="currentColor" d="M901 1432L927 1406L937 1422L945 1417L955 1430L961 1425L981 1450L961 1432L954 1436L943 1422L940 1426L946 1440L934 1424L930 1427L925 1420Z"/>
+  <g fill="currentColor" font-family="Arial, Helvetica, sans-serif">
+    <text x="919" y="1461" font-size="14.5" font-weight="500" textLength="61" lengthAdjust="spacingAndGlyphs">Smart and</text>
+    <text x="873" y="1480" font-size="19" font-weight="700" textLength="135" lengthAdjust="spacingAndGlyphs">Sustainable Mining</text>
+  </g>
+  <path fill="url(#ribbon)" d="M864 1496Q880 1498 907 1490Q955 1478 1001 1493Q956 1482 911 1493Q884 1501 864 1496Z"/>
+</svg>
