@@ -77,75 +77,57 @@ nav a {
 }
 nav a[aria-current="page"] { color: var(--gold); }
 
-.home-hero {
-  position: relative;
-  min-height: 560px;
+.home-mosaic {
   display: grid;
-  align-items: end;
-  color: white;
+  grid-template-columns: 1.35fr 1fr 1fr;
+  grid-template-rows: 250px 250px 220px;
+  min-height: 720px;
+}
+.tile-wide { grid-column: span 3; }
+.tile {
+  position: relative;
+  display: block;
   background: #234 center/cover no-repeat;
-}
-.home-hero::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(180deg, rgba(4, 54, 94, 0.18), rgba(4, 54, 94, 0.78));
-}
-.home-hero-copy {
-  position: relative;
-  padding: 5.5rem 0 3.2rem;
-  max-width: 40rem;
-}
-.home-hero .kicker { color: var(--gold); }
-.home-hero h1 {
-  margin: 0.35rem 0 0.8rem;
-  font-size: clamp(2.3rem, 5vw, 4rem);
-  line-height: 0.98;
-  letter-spacing: -0.03em;
-}
-.home-hero p { margin: 0; font-size: 1.15rem; max-width: 34rem; }
-.hero-actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 1.4rem; }
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 2.7rem;
-  padding: 0.55rem 1.05rem;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 700;
-}
-.button-gold { background: var(--gold); color: var(--blue-deep); }
-.button-ghost { border: 1px solid rgba(255,255,255,0.7); color: white; }
-
-.home-links {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 0.9rem;
-  margin-top: -2.2rem;
-  position: relative;
-  z-index: 2;
-}
-.home-links a {
-  min-height: 150px;
-  display: flex;
-  align-items: end;
-  padding: 1rem;
   color: white;
   text-decoration: none;
-  font-weight: 700;
-  background: #234 center/cover no-repeat;
-  box-shadow: var(--shadow);
-  position: relative;
   overflow: hidden;
 }
-.home-links a::before {
+.tile-hero { grid-row: span 2; }
+.tile::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(4,54,94,0.05), rgba(4,54,94,0.72));
+  background: linear-gradient(180deg, rgba(0,0,0,0.05), rgba(0,0,0,0.45));
 }
-.home-links span { position: relative; }
+.tile-copy, .tile-label { position: relative; z-index: 1; }
+.tile-copy {
+  position: absolute;
+  left: 1.6rem;
+  bottom: 1.6rem;
+  max-width: 18rem;
+}
+.tile-copy p {
+  margin: 0 0 0.4rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.tile-copy h1 {
+  margin: 0;
+  font-size: clamp(1.7rem, 3.4vw, 2.6rem);
+  line-height: 1.05;
+}
+.tile-copy span { display: block; margin-top: 0.7rem; font-size: 1rem; }
+.tile-label {
+  position: absolute;
+  left: 0;
+  bottom: 1.1rem;
+  background: var(--gold);
+  color: var(--blue);
+  font-weight: 700;
+  padding: 0.35rem 0.8rem;
+}
 
 .page-hero {
   min-height: 250px;
@@ -357,18 +339,23 @@ nav a[aria-current="page"] { color: var(--gold); }
 .credits { font-size: 0.82rem; max-width: 70rem; color: rgba(255,255,255,0.82); }
 
 @media (max-width: 900px) {
-  .home-hero { min-height: 460px; }
-  .home-links, .intro-grid, .split, .contact-layout, .project-feature, .pub-item, .news-item, .achievement-strip, .people-grid {
+  .home-mosaic {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: 280px 180px 180px 180px 200px;
+  }
+  .tile-hero { grid-column: span 2; grid-row: span 1; }
+  .tile-wide { grid-column: span 2; }
+  .intro-grid, .split, .contact-layout, .project-feature, .pub-item, .news-item, .achievement-strip, .people-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .home-links { margin-top: 1rem; }
   .header-inner { flex-direction: column; align-items: flex-start; }
   .split img, .contact-layout img { height: 240px; }
 }
 @media (max-width: 900px) and (min-width: 561px) {
-  .people-grid, .home-links, .achievement-strip { grid-template-columns: repeat(2, 1fr); }
+  .people-grid, .achievement-strip { grid-template-columns: repeat(2, 1fr); }
 }
 @media (max-width: 640px) {
+  .home-mosaic { grid-template-columns: 1fr; grid-template-rows: none; }
+  .tile, .tile-hero, .tile-wide { min-height: 220px; grid-column: span 1; }
   .nav-inner { gap: 0.75rem; }
-  .home-hero-copy { padding: 4rem 0 2.4rem; }
 }

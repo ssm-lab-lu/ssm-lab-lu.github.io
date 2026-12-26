@@ -56,7 +56,8 @@ test("people page shows graduate and alumni portraits", () => {
   assert.match(html, /\/images\/qurban-hussain-yar\.svg/);
   assert.match(html, /\/images\/athif-shaffy\.svg/);
   assert.match(html, /Past students/);
-  assert.match(html, /RASHED CHOWDHURY, PMP®/);
+  assert.match(html, /Md Rashed Azad Chowdhury/);
+  assert.doesNotMatch(html, /RASHED CHOWDHURY, PMP®/);
   assert.match(html, /Qurban K Hussain Yar/);
   assert.match(html, /He is first author of the 2026 Journal of Cleaner Production paper/);
   assert.doesNotMatch(html, /She is first author of the 2026 Journal of Cleaner Production paper/);
@@ -80,6 +81,8 @@ test("homepage recent papers include full citations", () => {
   const html = readFileSync(resolve(dist, "index.html"), "utf8");
   assert.doesNotMatch(html, /portraits come from LinkedIn/);
   assert.doesNotMatch(html, /supplied his portrait/);
+  assert.match(html, /home-mosaic/);
+  assert.match(html, /Sudbury and Ramsey Lake/);
   assert.match(html, /Recent papers/);
   assert.match(html, /Acheampong, S\.O\., Bakhtavar, E\., Ben-Awuah, E\./);
   assert.match(html, /Hussain Yar, Q\., Maremi, A\., Bakhtavar, E\./);
