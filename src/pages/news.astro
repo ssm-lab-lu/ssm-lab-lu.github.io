@@ -7,7 +7,10 @@ import { withBase } from "../utils/withBase";
 const news = (await getCollection("news")).sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 ---
 
-<BaseLayout title="News">
+<BaseLayout
+  title="News"
+  description="Read the latest research and funding announcements from the Smart and Sustainable Mining Lab in Sudbury, Ontario."
+>
   <section class="page-hero" style={`background-image:url('${withBase("/images/campus-aerial.webp")}')`}>
     <div class="wrap page-hero-copy">
       <h1>Announcements</h1>

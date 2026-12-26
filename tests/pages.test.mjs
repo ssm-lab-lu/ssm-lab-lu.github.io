@@ -135,3 +135,19 @@ test("achievements page uses a card grid without stock photos", () => {
   assert.doesNotMatch(html, /cliff-fielding\.jpg/);
   assert.doesNotMatch(html, /parker-building\.jpg/);
 });
+
+test("public pages have distinct sharing details and no internal design labels", () => {
+  const descriptions = new Set();
+  for (const slug of ["", "research", "people", "achievements", "publications", "news", "contact"]) {
+    const html = readFileSync(resolve(dist, slug, "index.html"), "utf8");
+    const url = "https://ssm-lab-lu.github.io/" + (slug ? slug + "/" : "");
+    assert.ok(html.includes('<link rel="canonical" href="' + url + '"'), url);
+    assert.ok(html.includes('property="og:url" content="' + url + '"'), url);
+    assert.ok(html.includes('property="og:title" content="'), url);
+    assert.ok(html.includes('property="og:image" content="https://ssm-lab-lu.github.io/images/campus-aerial.jpg"'), url);
+    const description = html.match(/property="og:description" content="([^"]+)"/)?.[1];
+    assert.ok(description && !descriptions.has(description), url);
+    descriptions.add(description);
+    assert.ok(!/\boption[ -][ab]\b|review draft|the 11 September 2026 slides/i.test(html), url);
+  }
+});

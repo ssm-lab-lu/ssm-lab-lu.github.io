@@ -4,8 +4,8 @@ lead: Qurban Hussain Yar
 theme: Intelligent operations
 status: Prototype in development
 order: 2
-problem: Dilution increases waste-rock extraction, haulage, processing and disposal, reducing productivity and sustainability.
-goal: Detect ore/waste conditions in near real time and support earlier operational response.
-output: The project is being developed with potential prototype/product and commercialization relevance.
+problem: When waste rock mixes with ore, mines spend more time and energy hauling and processing material.
+goal: Detect changes in the proportion of waste rock as miners extract ore from an underground draw point.
+output: A prototype that combines camera images and sensor readings on a Raspberry Pi to estimate dilution near the draw point.
 ---
-The 11 September 2026 slides describe a sensing path from camera and sensors through a Raspberry Pi, edge AI image analysis, cloud connectivity, and a dilution decision. Long-term impact is framed as smarter draw control and a reduced environmental footprint.
+Qurban Hussain Yar is investigating how quickly image analysis can flag changes in the material. The aim is to help operators decide when to adjust extraction and reduce the amount of waste rock they move.

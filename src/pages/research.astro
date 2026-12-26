@@ -7,7 +7,10 @@ import { withBase } from "../utils/withBase";
 const projects = (await getCollection("projects")).sort((a, b) => a.data.order - b.data.order);
 ---
 
-<BaseLayout title="Research">
+<BaseLayout
+  title="Research"
+  description="Explore SSML projects in mine planning, ore dilution monitoring, battery electric vehicle safety and critical mineral supply chains."
+>
   <section class="page-hero research-banner" style={`background-image:url('${withBase("/images/nickel-rim.jpg")}')`}>
     <div class="wrap page-hero-copy">
       <h1>Projects and programs</h1>

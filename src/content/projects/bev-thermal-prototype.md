@@ -1,11 +1,11 @@
 ---
 title: AI Early Warning Prototype for Thermal Runaway of Underground Mining BEV Batteries
 lead: Athif Shaffy
-theme: Mine electrification safety
-status: Laboratory-scale pathway
+theme: Battery electric vehicle (BEV) safety
+status: Laboratory-scale prototype in development
 order: 3
-problem: Battery-electric mine equipment supports decarbonization and air-quality improvements, but battery thermal runaway is a high-consequence operational safety challenge.
-goal: Detect abnormal battery conditions early enough to support preventive action.
-output: Designed as a laboratory-scale pathway toward mine-site deployment.
+problem: A battery in an underground mining vehicle can overheat rapidly. Operators need a way to recognize early warning signs.
+goal: Investigate which sensor readings could signal the onset of thermal runaway.
+output: A proposed laboratory-scale prototype that combines battery sensor data with AI to flag abnormal conditions.
 ---
-Initial work covers literature and data review, thermal-runaway precursor identification, sensing strategy, AI framework design, and prototype architecture. The project connects mine electrification, safety, and sustainable mining.
+Athif Shaffy is reviewing battery data, identifying potential warning signs and selecting sensors for the prototype.

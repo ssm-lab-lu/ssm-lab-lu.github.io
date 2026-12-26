@@ -10,7 +10,10 @@ const researchers = people.filter((person) => person.data.group === "researchers
 const alumni = people.filter((person) => person.data.group === "alumni");
 ---
 
-<BaseLayout title="People">
+<BaseLayout
+  title="People"
+  description="Meet the research leads, graduate researchers and past graduates of the Smart and Sustainable Mining Lab at Laurentian University."
+>
   <section class="page-hero" style={`background-image:url('${withBase("/images/parker-building.webp")}')`}>
     <div class="wrap page-hero-copy">
       <h1>Research team</h1>

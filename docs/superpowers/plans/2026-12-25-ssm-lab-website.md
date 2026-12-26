@@ -1,72 +1,32 @@
-# Smart and Sustainable Mining Lab Website Implementation Plan
+# SSML website implementation plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+**Initial plan · 25 December 2026**
 
-**Goal:** Build a reviewable Smart and Sustainable Mining Lab website with sourced content and a lab-member editor.
+This plan accompanies the [design brief](../specs/2026-12-25-ssm-lab-website-design.md). See the [editor guide](../../../EDITOR.md) for current editing and publishing instructions.
 
-**Architecture:** Astro static site reading Markdown/JSON content collections. Decap CMS at `/admin` edits those collections. Tests validate schemas, required routes, CMS mapping, and copy constraints.
+## 1. Set up the site and editor
 
-**Tech Stack:** Astro, TypeScript, Decap CMS, Node test runner, static hosting.
+Use Astro and TypeScript to build static pages from Markdown and JSON. Keep the website in its own repository so the lab can publish updates independently of the BEV research code.
 
-**Spec:** `docs/superpowers/specs/2026-12-25-ssm-lab-website-design.md`
+- Define the [content schemas](../../../src/content.config.ts) and map them to [Decap CMS collections](../../../public/admin/config.yml).
+- Check that the editor loads at `/admin/` and that its fields match the content files.
+- Verify the configuration with the [CMS tests](../../../tests/cms-config.test.mjs) and [schema tests](../../../tests/content-schema.test.mjs).
 
-## Global Constraints
+## 2. Prepare the research content
 
-- Project root is `/Users/athifshaffy/Documents/ssm-lab-website`. Do not add site files to `bev-research`.
-- English first.
-- Laurentian affiliation colours: `#06477C`, `#FFBE32`, `#FFFFFF`.
-- Slide photos, diagrams, and videos stay unpublished until reuse rights are confirmed.
-- BEV wording stays at prototype / laboratory-scale pathway.
-- Publication status follows the source.
-- Contact uses email links, not a form backend.
-- Do not commit unless the user asks.
+Create profiles, project summaries, publications, news and contact information from faculty pages, funding notices and the team presentation. Record the evidence in the [source register](../../../CLAIMS.md).
 
-## Review Focus
+- Check names, affiliations, roles and publication status against the source.
+- Describe the BEV early warning system as a laboratory-scale prototype. Keep unpublished results and unapproved presentation media out of the site.
+- Run the [source checks](../../../tests/claims.test.mjs) and [copy checks](../../../tests/copy-constraints.test.mjs).
 
-- An under-review paper must display as under review, never as published.
-- A BEV project page must not claim demonstrated thermal-runaway warning performance.
-- A missing student photo must render an initials avatar rather than a broken image.
-- `/admin` must load the Decap CMS shell.
-- A lab member following `EDITOR.md` must be able to identify the collection for a new person, paper, or news item.
+## 3. Build and test the pages
 
----
+Develop the [page templates](../../../src/pages/) and shared navigation using Laurentian blue, gold and white. Include email links for graduate and industry inquiries.
 
-### Task 1: Scaffold Astro, collections, and CMS
+- Check the [built pages](../../../tests/pages.test.mjs) and inspect navigation at desktop and phone widths.
+- Confirm that missing portraits display initials, DOI links open the correct papers and manuscripts under review carry the appropriate label.
 
-**Files:**
-- Create: `package.json`, `astro.config.mjs`, `src/content.config.ts`, `public/admin/index.html`, `public/admin/config.yml`
-- Test: `tests/cms-config.test.mjs`, `tests/content-schema.test.mjs`
+## 4. Prepare for faculty review
 
-- [ ] Write failing tests for CMS collections and content schemas
-- [ ] Scaffold Astro and Decap CMS
-- [ ] Run tests until they pass
-
-### Task 2: Source content and claims checklist
-
-**Files:**
-- Create: `src/content/people/*.md`, `src/content/projects/*.md`, `src/content/publications/*.md`, `src/content/news/*.md`, `src/content/site/home.json`, `content/sources/claims.json`
-- Test: `tests/claims.test.mjs`, `tests/copy-constraints.test.mjs`
-
-- [ ] Write failing tests for required people, project status labels, and BEV copy constraints
-- [ ] Add sourced content
-- [ ] Run tests until they pass
-
-### Task 3: Public pages
-
-**Files:**
-- Create: `src/layouts/BaseLayout.astro`, `src/pages/index.astro`, `src/pages/research.astro`, `src/pages/people.astro`, `src/pages/publications.astro`, `src/pages/news.astro`, `src/pages/contact.astro`, `src/styles/global.css`
-- Test: `tests/pages.test.mjs`
-
-- [ ] Write failing tests that required routes exist in the production build
-- [ ] Implement layout and pages
-- [ ] Run `npm test` and `npm run build`
-
-### Task 4: Preview, editor handoff, review hold
-
-**Files:**
-- Create: `EDITOR.md`, `README.md`, `CLAIMS.md`
-- Test: `tests/editor-docs.test.mjs`
-
-- [ ] Write failing test that `EDITOR.md` names the people, publications, and news collections
-- [ ] Write editor instructions and claims checklist
-- [ ] Build, serve locally, check desktop and mobile, deploy a review URL if credentials allow
+Provide a working preview, the [editor guide](../../../EDITOR.md) and the source register. Check that editors can find the correct collection for a person, publication or news item. Ask Prof. Ezzeddin Bakhtavar to review names, images, project descriptions and publication status before a public announcement.

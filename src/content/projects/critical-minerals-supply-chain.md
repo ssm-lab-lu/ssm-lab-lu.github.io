@@ -4,8 +4,8 @@ lead: Ezzeddin Bakhtavar
 theme: Mine-to-battery supply chains
 status: Current program
 order: 4
-problem: Mine-to-battery supply chains face cost, disruption, emissions, and supply-reliability pressures across mining, processing, refining, logistics, and battery demand.
-goal: Develop scenario-based robust optimization across mining, processing, refining, transportation, and battery production.
-output: Current work includes a mine-to-battery NMC focus, battery-grade graphite resilience research, and a Northern Ontario nickel case.
+problem: Changes in mineral prices and demand can disrupt the supply of materials for battery production.
+goal: Compare costs, emissions and supply reliability across mining, processing, refining, transport and battery manufacturing.
+output: Models of the supply chains for nickel-manganese-cobalt (NMC) batteries, Canadian battery-grade graphite and Northern Ontario nickel.
 ---
-The 11 September 2026 slides list Li, Ni, Co, Mn and graphite for the planned NMC Discovery Grant focus, Canada-focused battery-grade graphite research, and a Greater Sudbury / Northern Ontario nickel case under joint price and demand uncertainty.
+The Greater Sudbury case study examines how nickel supply responds when prices and demand change together. The team uses these scenarios to compare plans for supplying battery manufacturers.

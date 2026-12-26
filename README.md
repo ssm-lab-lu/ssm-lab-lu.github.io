@@ -1,41 +1,31 @@
-# Smart and Sustainable Mining Lab website
+# Smart and Sustainable Mining Lab (SSML)
 
-Review draft for the Laurentian University Smart and Sustainable Mining research team.
+**Laurentian University, Sudbury, Ontario, Canada**
 
-This project is separate from the BEV research repository. The review draft is published at https://ssm-lab-lu.github.io/. A formal lab launch still waits for Prof. Ezzeddin Bakhtavar's review.
+[Lab website](https://ssm-lab-lu.github.io/) · [Research](https://ssm-lab-lu.github.io/research/) · [People](https://ssm-lab-lu.github.io/people/) · [Publications](https://ssm-lab-lu.github.io/publications/) · [Achievements](https://ssm-lab-lu.github.io/achievements/) · [News](https://ssm-lab-lu.github.io/news/) · [Contact](https://ssm-lab-lu.github.io/contact/)
 
-The intended project folder is `/Users/athifshaffy/Documents/ssm-lab-website`. This build was prepared at `/home/ubuntu/ssm-lab-website`.
+[![Aerial view of Laurentian University and Ramsey Lake in Sudbury, Ontario](public/images/campus-aerial.jpg)](https://ssm-lab-lu.github.io/)
 
-## Local use
+The Smart and Sustainable Mining Lab at Laurentian University studies how mines can recover more ore, reduce waste and improve underground safety. We also model how disruptions affect the supply of critical minerals to battery manufacturers.
 
-```bash
-npm install
-npm run dev
-```
+## Research areas
 
-Then open `http://localhost:4321`. The editor is at `http://localhost:4321/admin/`.
+| Area | Research focus |
+| --- | --- |
+| [Underground mine planning](https://ssm-lab-lu.github.io/research/#open-stope-planning) | Designing underground stopes to balance ore recovery with production constraints. |
+| [Real-time dilution monitoring](https://ssm-lab-lu.github.io/research/#dilution-monitoring) | Using cameras and sensors to identify waste rock as miners extract ore. |
+| [Battery electric vehicle (BEV) safety](https://ssm-lab-lu.github.io/research/#bev-thermal-prototype) | Investigating early signs of battery thermal runaway in underground mining vehicles. |
+| [Critical mineral supply chains](https://ssm-lab-lu.github.io/research/#critical-minerals-supply-chain) | Modelling how changes in price and demand affect the supply of minerals from mines to battery manufacturers. |
 
-## Checks
+## Graduate research and partnerships
 
-```bash
-npm run build
-npm test
-```
+Prospective graduate students can [meet the research team](https://ssm-lab-lu.github.io/people/) and explore [recent publications](https://ssm-lab-lu.github.io/publications/). When contacting the lab, include your program of interest and the research question you would like to explore. Industry and research partners are welcome to share a mining challenge or propose a collaboration.
 
-Checked on 25 December 2026: `npm test` covers schema, routes, CMS, dates, achievements, portraits, homepage citations, em dashes, and BEV copy constraints.
+**Prof. Ezzeddin Bakhtavar**<br>
+Research Lead, Smart and Sustainable Mining Lab<br>
+Laurentian University, 935 Ramsey Lake Road, Sudbury, ON P3E 2C6, Canada<br>
+[EBakhtavar@laurentian.ca](mailto:EBakhtavar@laurentian.ca) · 705-675-1151 ext. 5367
 
-## Editing
+---
 
-See [EDITOR.md](EDITOR.md). Claims and sources are listed in [CLAIMS.md](CLAIMS.md).
-
-## Hosting
-
-The first shareable artifact is a review URL plus the claims checklist. A custom domain or `laurentian.ca` path waits for the lab and university IT.
-
-The review draft is publicly reachable at https://ssm-lab-lu.github.io/. A custom domain waits for the lab and university IT.
-
-The GitHub repository is https://github.com/ssm-lab-lu/ssm-lab-lu.github.io. This draft is kept separate from `bev-research`.
-
-GitHub Pages publishes the review draft at https://ssm-lab-lu.github.io/. The Publish review site workflow builds the static pages and deploys them with GitHub Actions.
-
-AI-assisted code. Content is drawn from public faculty pages, public funding announcements, and the 11 September 2026 team slides.
+[Website maintenance guide](EDITOR.md) · Campus photograph courtesy of Laurentian University.

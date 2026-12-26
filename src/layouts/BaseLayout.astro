@@ -3,14 +3,15 @@ import "../styles/global.css";
 import HeaderLogos from "../components/HeaderLogos.astro";
 import Icon from "../option-b/Icon.astro";
 import { labTitle } from "../utils/branding";
+import { labName } from "../content/site/home.json";
 import { stripBase, withBase } from "../utils/withBase";
 
 interface Props {
   title: string;
-  description?: string;
+  description: string;
 }
 
-const { title, description = "Smart and Sustainable Mining Lab at Laurentian University" } = Astro.props;
+const { title, description } = Astro.props;
 const nav = [
   { href: "/", label: "Home" },
   { href: "/research", label: "Research" },
@@ -21,6 +22,9 @@ const nav = [
   { href: "/contact", label: "Contact" },
 ];
 const path = stripBase(Astro.url.pathname);
+const pageTitle = path === "/" ? labName + " | Laurentian University" : title + " | " + labName;
+const canonical = new URL(withBase(path === "/" ? "/" : path + "/"), Astro.site);
+const shareImage = new URL(withBase("/images/campus-aerial.jpg"), Astro.site);
 ---
 
 <!doctype html>
@@ -29,7 +33,16 @@ const path = stripBase(Astro.url.pathname);
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <title>{title} - Smart and Sustainable Mining Lab</title>
+    <title>{pageTitle}</title>
+    <link rel="canonical" href={canonical} />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={labName} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={shareImage} />
+    <meta property="og:image:alt" content="Laurentian University campus and Ramsey Lake in Sudbury, Ontario" />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="icon" href={withBase("/favicon.svg?v=ssml")} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

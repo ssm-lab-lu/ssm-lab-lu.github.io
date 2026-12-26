@@ -1,100 +1,42 @@
-# Smart and Sustainable Mining Lab website design
+# SSML website design brief
 
-Date: 25 December 2026  
-Status: approved for implementation  
-Project root: `/Users/athifshaffy/Documents/ssm-lab-website`  
-Build location on this agent: `/home/ubuntu/ssm-lab-website`
+**Initial design · 25 December 2026 · Approved for implementation**
 
-## Intent
+This brief records the original scope. See the [lab overview](../../../README.md) for current projects and contact information.
 
-Prof. Ezzeddin Bakhtavar agreed to a public lab website for the Smart and Sustainable Mining research team at Laurentian University. The site supports outreach to Sandvik, MacLean, and Cambrian R&D, and gives prospective students a clear picture of the group.
+## Audience and purpose
 
-The first version uses publicly available information plus the 11 September 2026 Ontario Vice-Presidents of Research visit deck. Lab members must be able to update people, research, publications, and news after setup.
+The Smart and Sustainable Mining Lab at Laurentian University needs a website that helps prospective graduate students find a project and contact its lead. Industry and applied research partners should be able to identify relevant expertise and recent publications. The initial outreach included Sandvik, MacLean and Cambrian R&D.
 
-This project stays outside the BEV research repository.
+The design draws on academic research websites at Queen’s IMS, McGill COSMO and Laurentian LIMRL. The site should be easy for lab members to update between research announcements.
 
-## Goals
+## Visitor experience
 
-- Present the lab as a professional mining-research group, comparable in structure to Queen's IMS, McGill COSMO, and Laurentian LIMRL.
-- Cover Home, Research, People, Publications, News, and Contact.
-- Keep every factual claim traceable to a slide, faculty page, or public announcement.
-- Let a lab member add or edit content through Decap CMS at `/admin` without editing layout code.
-- Produce a review URL for Prof. Bakhtavar before any public announcement.
+| Page | What visitors should find |
+| --- | --- |
+| Home | The lab’s purpose, research themes and recent work |
+| Research | Student projects, project leads and the critical mineral supply chain program |
+| People | Research leads and graduate researchers |
+| Publications | Citations, DOI links and clear publication status |
+| News | Funding, visits and public announcements |
+| Contact | The Sudbury location and email links for graduate and industry inquiries |
 
-## Non-goals
+Use Laurentian blue `#06477C`, gold `#FFBE32` and white `#FFFFFF`. Keep the lab’s identity recognizable and check that headings, labels and navigation remain legible on phones and desktops.
 
-- French translation
-- WordPress or Google Sites
-- Hosting inside the BEV research repository
-- Unpublished experiment figures, HAULSIM outputs, or paper drafts
-- Contact-form backend
-- Automatic Google Scholar scraping
-- Custom domain or a `laurentian.ca` path
+## Technology and scope
 
-## Approaches
+The team considered Google Sites, WordPress and a static Astro site. Astro with Decap CMS allows lab members to maintain Markdown and JSON independently of the page templates. The [implementation plan](../plans/2026-12-25-ssm-lab-website.md) covers the build, editor and review process. The initial implementation used AI-assisted development.
 
-1. Google Sites, LIMRL style: easy Laurentian editing, weaker industry presentation.
-2. WordPress, IMS/COSMO style: familiar academic CMS, heavier hosting.
-3. Custom Astro static site with Decap CMS: chosen. Matches the reference information architecture and keeps updates in content files.
+The first release covers English content and email inquiries. French translation, automated Google Scholar imports, a contact form and a custom or university-managed domain fall outside the initial scope. The website and the BEV research repository remain separate.
 
-## Architecture
+## Research and editorial standards
 
-Astro builds a static site from content collections. Markdown and JSON files are the source of truth. Decap CMS writes those files through GitHub after a lab member signs in. A static host rebuilds on each commit.
+The 11 September 2026 research visit presentation identified Ezzeddin Bakhtavar, Eugene Ben-Awuah and Ahlam Maremi as research leads, and Solomon Acheampong, Qurban Hussain Yar and Athif Shaffy as graduate researchers. The [source register](../../../CLAIMS.md) links the supporting faculty profiles and funding announcements.
 
-Pages:
+- Identify the source for each research statement and use the publication status it supports.
+- Verify portrait permissions and use initials when a portrait is unavailable. Confirm rights before reusing presentation media.
+- Describe the BEV early warning work at laboratory scale. Exclude unpublished experimental figures, HAULSIM outputs, draft manuscripts and claims of demonstrated warning performance or pack-level validation.
 
-- `/` Home: mission, four research themes, featured projects, recent outputs, contact call to action
-- `/research` Research: student projects and the critical-minerals supply-chain program
-- `/people` People: research leads and graduate researchers
-- `/publications` Publications: published papers with DOI links; under-review items labelled as under review
-- `/news` News: grants, visits, and public announcements
-- `/contact` Contact and join: Bakhtavar lab contact, Sudbury location, graduate inquiry path
-- `/admin` Decap CMS
+## Faculty review
 
-## Visual identity
-
-Laurentian affiliation colours: blue `#06477C`, gold `#FFBE32`, white `#FFFFFF`. The lab identity is distinct from a copy of laurentian.ca. Typography is readable on desktop and mobile. Navigation lists the six public pages.
-
-## Content sources
-
-- `/Users/athifshaffy/Downloads/Final Slides-Ezz-SSMTeam-Sept11_2026.pptx` (8 slides, 11 September 2026)
-- https://laurentian.ca/academics/faculty-directory/ebakhtavar
-- https://laurentian.ca/academics/faculty-directory/EBenAwuah
-- https://laurentian.ca/academics/faculty-directory/amaremi
-- CFI JELF listing for Smart and Sustainable Mining Infrastructure
-- Laurentian NSERC announcement dated 16 July 2026
-- Laurentian faculty news dated 6 March 2025
-
-People named on the slides:
-
-- Research leads: Ezzeddin Bakhtavar, Eugene Ben-Awuah, Ahlam Maremi
-- Researchers: Solomon Acheampong (PhD), Qurban Hussain Yar (MASc), Athif Shaffy (MASc)
-
-## Copy rules
-
-- Every factual sentence is tagged to a source in `content/sources/claims.json`.
-- Slide photos, diagrams, and videos stay unpublished until the lab confirms reuse rights.
-- Public faculty portraits may be linked from Laurentian directory pages. Student photos wait for consent; initials avatars are used instead.
-- BEV wording stays at the slide's prototype / laboratory-scale pathway. The site does not claim demonstrated thermal-runaway warning performance, pack-level validation, or unpublished numerical results from the BEV repository.
-- Publication status follows the source: published, under review, or accepted abstract.
-- Website copy is outreach text, not manuscript text.
-
-## Editor collections
-
-- `people`: name, role, bio, email, photo, scholar link, order
-- `projects`: title, lead, problem, goal, status, image
-- `publications`: citation, year, venue, DOI, status
-- `news`: title, date, summary, source URL
-- `site`: homepage intro, contact block, footer
-
-## Testing
-
-- Content schema validation
-- Required pages render
-- CMS config matches collections
-- Copy contains no unpublished BEV metrics
-- Desktop and mobile layout check
-
-## Review gate
-
-The first shareable artifact is a preview URL plus the claims checklist. Prof. Bakhtavar reviews names, photos, project wording, and publication status before any public announcement.
+Provide a preview and the source register for Prof. Bakhtavar to review names, photographs, project descriptions and publication status before any public announcement. See the [editor guide](../../../EDITOR.md) for current content and verification steps.
