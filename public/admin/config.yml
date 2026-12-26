@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: athifashaffy/ssm-lab-website
+  repo: ssm-lab-lu/ssm-lab-lu.github.io
   branch: main
 
 local_backend: true
@@ -8,8 +8,8 @@ local_backend: true
 media_folder: public/images/uploads
 public_folder: /images/uploads
 
-site_url: https://ssm-lab.local
-display_url: https://ssm-lab.local
+site_url: https://ssm-lab-lu.github.io
+display_url: https://ssm-lab-lu.github.io
 
 collections:
   - name: people

@@ -34,10 +34,8 @@ The first shareable artifact is a review URL plus the claims checklist. A custom
 
 A temporary review URL was opened for this draft. It is not a public launch.
 
-The GitHub repository is https://github.com/athifashaffy/ssm-lab-website. This draft is kept separate from `bev-research`.
+The GitHub repository is https://github.com/ssm-lab-lu/ssm-lab-lu.github.io. This draft is kept separate from `bev-research`.
 
-GitHub Pages, once enabled for this repository, publishes to https://athifashaffy.github.io/ssm-lab-website/. The Pages build uses `GITHUB_PAGES=true` so links and images stay under that path.
-
-To turn Pages on: open https://github.com/athifashaffy/ssm-lab-website/settings/pages, set Source to GitHub Actions, then re-run the Publish review site workflow. A built copy of the site is also on the `gh-pages` branch.
+GitHub Pages publishes the review draft at https://ssm-lab-lu.github.io/. The Publish review site workflow builds the static pages and copies them to the repository root so Pages can serve them.
 
 AI-assisted code. Content is drawn from public faculty pages, public funding announcements, and the 11 September 2026 team slides.
