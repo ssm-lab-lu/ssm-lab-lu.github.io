@@ -7,4 +7,3 @@ doi: https://doi.org/10.1016/j.eiar.2026.108638
 status: accepted
 order: 23
 ---
-Listed on the Laurentian faculty page for Ezzeddin Bakhtavar.
