@@ -222,7 +222,6 @@ nav a[aria-current="page"] { color: var(--gold); }
   border-radius: 50%;
 }
 .person-card .avatar { position: absolute; inset: 0; }
-.person-card .avatar[src$="rashed-chowdhury.jpg"] { object-position: center bottom; }
 .person-card .avatar-initials {
   display: grid;
   place-items: center;

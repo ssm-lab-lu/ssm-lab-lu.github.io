@@ -38,6 +38,6 @@ Checked on 25 December 2026. Status is `matched` when the statement was compared
 | pubs-2024 | Bakhtavar's Laurentian faculty page lists five 2024 papers, and Ben-Awuah's faculty page lists the 2024 semi-mobile IPCC paper. | Laurentian faculty directories | matched |
 | yar-2024 | The Sudbury Star reported that Qurbankhaton Hussain Yar arrived at Laurentian in August 2024. | Sudbury Star, 1 July 2025 | matched |
 | acheampong-2025 | Ben-Awuah's faculty page lists Solomon Acheampong as MASc 2023. Acheampong's public LinkedIn lists PhD mine-planning work at Laurentian from January 2025. | Laurentian faculty directory; LinkedIn | matched |
-| chowdhury-photo | The alumni portrait is cropped from the Be Your Own Boss 2026 collage supplied for this review draft. | User-supplied collage, 14 April 2026 event | matched |
+| chowdhury-photo | The RASHED CHOWDHURY, PMP® portrait is the photograph supplied for the People page on 25 December 2026. | User-supplied portrait, 25 December 2026 | matched |
 
 Machine-readable copy: `content/sources/claims.json`.
