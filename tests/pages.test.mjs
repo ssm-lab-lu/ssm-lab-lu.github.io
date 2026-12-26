@@ -87,6 +87,27 @@ test("homepage recent papers include full citations", () => {
   assert.match(html, /Acheampong, S\.O\., Bakhtavar, E\., Ben-Awuah, E\./);
   assert.match(html, /Hussain Yar, Q\., Maremi, A\., Bakhtavar, E\./);
   assert.match(html, /https:\/\/doi\.org\/10\.1007\/s42461-026-01640-x/);
+  assert.match(html, />DOI</);
+  assert.doesNotMatch(html, />https:\/\/doi\.org\/10\.1007\/s42461-026-01640-x</);
+});
+
+test("publications page uses a short DOI link instead of the raw URL", () => {
+  const html = readFileSync(resolve(dist, "publications/index.html"), "utf8");
+  assert.match(html, />DOI</);
+  assert.doesNotMatch(html, />https:\/\/doi\.org\/10\.1007\/s42461-026-01640-x</);
+});
+
+test("research page lists projects without stock photos beside the text", () => {
+  const html = readFileSync(resolve(dist, "research/index.html"), "utf8");
+  assert.match(html, /Optimization of Sustainable Open-Stope Mine Planning and Design/);
+  assert.match(html, /Real-Time Dilution Monitoring for Sublevel Caving/);
+  assert.match(html, /AI Early Warning Prototype for Thermal Runaway/);
+  assert.match(html, /Critical Minerals Supply Chain Research Program/);
+  assert.doesNotMatch(html, /parker-building\.jpg/);
+  assert.doesNotMatch(html, /cliff-fielding\.jpg/);
+  assert.doesNotMatch(html, /superstack\.jpg/);
+  const main = html.match(/<main[\s\S]*?<\/main>/)[0];
+  assert.doesNotMatch(main, /<img /);
 });
 
 test("achievements page uses a card grid without stock photos", () => {
