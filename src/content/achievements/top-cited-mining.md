@@ -3,7 +3,7 @@ title: Top 2% of cited scientists in Mining Engineering
 year: 2019
 kind: recognition
 sourceUrl: https://laurentian.ca/academics/faculty-directory/ebakhtavar
-sourceLabel: Laurentian University faculty profile
+sourceLabel: Laurentian University
 order: 4
 ---
 Dr. Ezzeddin Bakhtavar has been recognized among the world's top 2% most-cited scientists in Mining Engineering since 2019.

@@ -25,6 +25,10 @@ test("production build contains the required public routes", () => {
 test("publications page labels under-review items", () => {
   const html = readFileSync(resolve(dist, "publications/index.html"), "utf8");
   assert.match(html, /Under review/i);
+  assert.doesNotMatch(html, /Faculty-page papers/);
+  assert.doesNotMatch(html, /cited public source/);
+  assert.doesNotMatch(html, /Full lists are on/);
+  assert.doesNotMatch(html, /faculty-directory/);
 });
 
 test("achievements page lists sourced grants and awards", () => {
@@ -66,6 +70,8 @@ test("people page shows graduate and alumni portraits", () => {
   assert.match(html, /aria-label="LinkedIn profile of Dr\. Ezzeddin Bakhtavar"/);
   assert.match(html, /aria-label="Google Scholar profile of Dr\. Ezzeddin Bakhtavar"/);
   assert.match(html, /class="avatar-initials"/);
+  assert.match(html, /class="person-bio"/);
+  assert.match(html, /laboratory-scale pathway toward mine-site deployment/);
 });
 
 test("homepage recent papers include full citations", () => {

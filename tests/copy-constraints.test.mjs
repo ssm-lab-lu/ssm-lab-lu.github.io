@@ -46,6 +46,25 @@ test("site brand uses a hyphen and keeps the lab name", () => {
   assert.equal(layout.includes("SSM Lab:"), false);
 });
 
+test("public site copy does not explain where facts were sourced", () => {
+  const files = walk(resolve(root, "src")).filter((path) =>
+    /\.(md|json|astro)$/.test(path),
+  );
+  const text = files.map((path) => readFileSync(path, "utf8")).join("\n");
+  const forbidden = [
+    "Faculty-page papers",
+    "cited public source",
+    "Full lists are on",
+    "faculty profile gives",
+    "faculty page lists",
+    "faculty page now lists",
+    "portraits come from LinkedIn",
+  ];
+  for (const phrase of forbidden) {
+    assert.equal(text.includes(phrase), false, `source-note phrase present: ${phrase}`);
+  }
+});
+
 test("public site copy does not use middle-dot separators", () => {
   const files = walk(resolve(root, "src")).filter((path) =>
     /\.(md|json|astro|ts|css)$/.test(path),
