@@ -13,6 +13,7 @@ const people = defineCollection({
     scholar: z.string().url().optional(),
     profile: z.string().url().optional(),
     orcid: z.string().url().optional(),
+    linkedin: z.string().url().optional(),
     affiliation: z.string().optional(),
   }),
 });
