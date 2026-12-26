@@ -60,4 +60,6 @@ For local editing, Decap uses the local backend. After the GitHub repository is 
 
 The campus site is at [the main address](https://ssm-lab-lu.github.io/). The [mining design](https://ssm-lab-lu.github.io/option-b/) is a public review copy with its own navigation. Its pages request that search engines skip indexing them. Both versions build together.
 
-People, publications, news, achievements and contact information come from the same collections. The alternative project descriptions and artwork choices live in `src/option-b/projects/`. The preview's introductory text lives in `src/pages/option-b/index.astro`. The review site currently uses the lab name in the header instead of a logo.
+People, publications, news, achievements and contact information come from the same collections. The alternative project descriptions and artwork choices live in `src/option-b/projects/`. The preview's introductory text lives in `src/pages/option-b/index.astro`.
+
+Both headers pair the lab name with the [university’s bilingual logo](https://laurentienne.ca/themes/laurentian/logo.svg). The shared component in `src/components/LaurentianLogo.astro` uses the local copy in `src/assets/laurentian-university.svg`.

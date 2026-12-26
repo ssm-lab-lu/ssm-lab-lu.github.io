@@ -19,7 +19,7 @@ const linkedinUrl = linkedin ?? (profile?.includes("linkedin.com") ? profile : u
     <div class="avatar-initials" aria-hidden="true">{initials}</div>
     {photo && <img class="avatar" src={withBase(photo)} alt={"Portrait of " + name} loading="lazy" onerror="this.remove()" />}
   </div>
-  <p class="kicker">{role}</p>
+  <p class="person-role">{role}</p>
   <h3>{name}</h3>
   {affiliation && <p class="affiliation">{affiliation}</p>}
   {person.body && <details open={person.data.group === "researchers"}><summary>Biography</summary><p class="person-bio">{person.body}</p></details>}

@@ -85,10 +85,23 @@ button { background: none; padding: 0; border: 0; }
 /* Masthead */
 .header-inner, .brand, #primary, .menu-toggle { display: flex; align-items: center; }
 .header-inner { min-height: 5.95rem; justify-content: space-between; gap: 1rem; }
-.brand { gap: .75rem; color: var(--navy); text-decoration: none; line-height: 1; }
-.brand img, .lab-logo { flex: none; height: auto; }
-.university { font-size: 1.03rem; font-weight: 670; line-height: 1.14; letter-spacing: -.025em; }
-#primary { gap: clamp(1.2rem, 2.45vw, 2.6rem); }
+.brand {
+  --lu-width: clamp(11rem, 17vw, 15.75rem);
+  --brand-gap: clamp(.75rem, 1.2vw, 1.15rem);
+  gap: var(--brand-gap);
+}
+.lab-name {
+  border-left: 1px solid #c1cdd9;
+  padding: .3rem 0 .3rem var(--brand-gap);
+  color: var(--navy);
+  font-size: clamp(1.12rem, 1.55vw, 1.42rem);
+  font-weight: 730;
+  line-height: 1.2;
+  letter-spacing: -.035em;
+  text-decoration: none;
+  white-space: nowrap;
+}
+#primary { gap: clamp(1.1rem, 5vw - 2.25rem, 2.6rem); }
 #primary a:not(.button) {
   position: relative; color: var(--navy); padding-block: .5rem;
   font-size: .975rem; font-weight: 560; text-decoration: none;
@@ -155,7 +168,7 @@ button { background: none; padding: 0; border: 0; }
 .area:last-child { padding-right: 0; }
 .area-art { width: min(100%, 13.5rem); margin: 0 auto .75rem; transition: transform .25s; }
 .area h3 { display: flex; gap: .55rem; align-items: center; justify-content: space-between; }
-.area p { font-size: .96rem; line-height: 1.56; }
+.area p { font-size: .96rem; line-height: 1.56; text-wrap: pretty; }
 .area:hover .area-art { transform: translateY(-4px); }
 .area:hover h3 { text-decoration: underline; }
 
@@ -233,6 +246,7 @@ address { font-style: normal; }
 .avatar-wrap { position: relative; width: 8rem; aspect-ratio: 1; border-radius: 50%; overflow: hidden; margin-bottom: 1.25rem; }
 .avatar, .avatar-initials { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center top; }
 .avatar-initials { display: grid; place-items: center; font: 550 2.8rem var(--display); background: var(--band); color: var(--blue); }
+.person-role { color: var(--blue); font-size: .92rem; font-weight: 650; }
 .person-card h3 { margin: .45rem 0 .15rem; font-size: 1.27rem; }
 .affiliation { color: var(--muted); font-size: .925rem; }
 .person-card details { margin-top: 1rem; }
@@ -293,11 +307,9 @@ address { font-style: normal; }
 }
 @media (max-width: 66rem) {
   .header-inner { min-height: 4.8rem; flex-wrap: wrap; gap: 0; }
-  .brand { margin-block: .55rem; }
-  .university { font-size: .91rem; padding-left: .7rem; }
-  .brand img { width: 7.25rem; }
+  .brand { --lu-width: min(48vw, 14rem); margin-block: .55rem; }
   .menu-toggle { display: flex; align-items: center; gap: .55rem; padding-block: .7rem; font-weight: 600; }
-  .menu-toggle[aria-expanded="true"] svg:first-child, .menu-toggle[aria-expanded="false"] svg:last-child,
+  .menu-toggle[aria-expanded="true"] svg:first-of-type, .menu-toggle[aria-expanded="false"] svg:last-child,
   .menu-toggle:not([hidden])[aria-expanded="false"] + #primary { display: none; }
   #primary { width: 100%; flex-direction: column; gap: 0; align-items: stretch; padding-bottom: 1.25rem; }
   #primary a:not(.button) { border-top: 1px solid var(--line); padding: .66rem 0; }
@@ -368,10 +380,13 @@ address { font-style: normal; }
   .person-card { padding-inline: 1.5rem; }
   .project-art { width: 68%; }
 }
+@media (max-width: 27.5rem) {
+  .brand { --brand-gap: 2.5vw; }
+  .lab-name { font-size: clamp(1rem, 4.6vw, 1.2rem); }
+  .menu-toggle { justify-content: center; width: 2.75rem; }
+  .menu-toggle span { display: none; }
+}
 @media (max-width: 24rem) {
-  .brand { gap: .42rem; }
-  .brand img { width: 6.3rem; }
-  .university { font-size: .82rem; padding-left: .5rem; }
   .actions .button { padding-inline: .65rem; font-size: .8rem; }
   .actions .icon { width: .95rem; }
   .filters { grid-template-columns: minmax(0, 1fr); }

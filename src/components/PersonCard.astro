@@ -36,7 +36,7 @@ const linkedinUrl = linkedin ?? (profile?.includes("linkedin.com") ? profile : u
     }
   </div>
   <div class="person-body">
-    <p class="kicker">{role}</p>
+    <p class="person-role">{role}</p>
     <h3>{name}</h3>
     {affiliation && <p class="muted person-affiliation">{affiliation}</p>}
     {bio && <p class="person-bio">{bio}</p>}

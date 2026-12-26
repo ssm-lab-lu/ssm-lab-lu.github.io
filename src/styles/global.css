@@ -37,13 +37,20 @@ img { max-width: 100%; display: block; }
   backdrop-filter: blur(10px);
 }
 .header-inner {
-  display: flex;
-  justify-content: space-between;
+  --lu-width: clamp(12rem, 21vw, 16.5rem);
+  display: grid;
+  grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 1rem;
+  gap: clamp(1rem, 1.8vw, 1.6rem);
   padding: 0.95rem 0 0.8rem;
 }
-.brand { color: var(--blue); text-decoration: none; }
+.brand {
+  justify-self: start;
+  border-left: 1px solid #c1cdd9;
+  padding-left: clamp(1rem, 1.8vw, 1.6rem);
+  color: var(--blue);
+  text-decoration: none;
+}
 .brand strong {
   display: block;
   font-size: clamp(1.2rem, 2.2vw, 1.65rem);
@@ -285,6 +292,7 @@ nav a[aria-current="page"] { color: var(--gold); }
   flex: 1;
   padding: 0.9rem 1.1rem 1.15rem;
 }
+.person-role { margin: 0; color: var(--blue); font-size: .94rem; font-weight: 700; }
 .person-card h3 { margin: 0.2rem 0 0.2rem; font-size: 1.15rem; line-height: 1.25; }
 .person-card .person-affiliation { margin: 0; font-size: 0.93rem; line-height: 1.35; }
 .person-card .person-bio {
@@ -374,8 +382,17 @@ nav a[aria-current="page"] { color: var(--gold); }
   .intro-grid, .split, .contact-layout, .project-feature, .pub-item, .news-item, .achievement-strip, .people-grid, .achievement-grid {
     grid-template-columns: minmax(0, 1fr);
   }
-  .header-inner { flex-direction: column; align-items: flex-start; }
   .split img, .contact-layout img { height: 240px; }
+}
+@media (max-width: 50rem) {
+  .header-inner {
+    --lu-width: min(49vw, 15rem);
+    grid-template-columns: 1fr auto;
+    gap: .65rem;
+    padding-block: .75rem;
+  }
+  .brand { grid-column: 1 / -1; grid-row: 2; border: 0; padding: 0; }
+  .header-contact { grid-column: 2; grid-row: 1; padding: .6rem .7rem; font-size: .84rem; }
 }
 @media (max-width: 900px) and (min-width: 561px) {
   .people-grid, .achievement-strip { grid-template-columns: repeat(2, 1fr); }
@@ -384,6 +401,10 @@ nav a[aria-current="page"] { color: var(--gold); }
   .home-mosaic { grid-template-columns: 1fr; grid-template-rows: none; }
   .tile, .tile-hero, .tile-wide { min-height: 220px; grid-column: span 1; }
   .nav-inner { gap: 0.75rem; }
+}
+@media (max-width: 22rem) {
+  .nav-inner { gap: .55rem; }
+  .nav-inner a { font-size: .76rem; letter-spacing: .02em; }
 }
 
 .footer-brand { display: flex; align-items: center; gap: 2rem; }

@@ -1,5 +1,6 @@
 ---
 import "../styles/global.css";
+import LaurentianLogo from "../components/LaurentianLogo.astro";
 import { stripBase, withBase } from "../utils/withBase";
 
 interface Props {
@@ -36,6 +37,7 @@ const path = stripBase(Astro.url.pathname);
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
+        <LaurentianLogo />
         <a class="brand" href={withBase("/")}>
           <strong>SSM - Smart and Sustainable Mining Lab</strong>
           <small>Laurentian University, Sudbury, Ontario</small>

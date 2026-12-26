@@ -1,9 +1,9 @@
 ---
-title: Early warning of thermal runaway in underground mining vehicles
+title: Early warning of thermal runaway in underground mining BEVs
 lead: Athif Shaffy
 person: athif-shaffy
-theme: Battery safety
-summary: Studying early signs of thermal runaway in underground electric vehicles.
+theme: BEV safety
+summary: Studying early signs of thermal runaway in battery electric vehicles used in underground mines.
 illustration: battery
 status: Laboratory-scale pathway
 order: 3

@@ -1,0 +1,24 @@
+---
+import logo from "../assets/laurentian-university.svg?raw";
+---
+
+<a
+  class="university-logo"
+  href="https://laurentian.ca/"
+  aria-label="Laurentian University / Université Laurentienne"
+  set:html={logo}
+/>
+
+<style>
+  .university-logo {
+    display: block;
+    flex: none;
+    width: var(--lu-width);
+    color: #003e7e;
+  }
+  .university-logo :global(svg) {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+</style>

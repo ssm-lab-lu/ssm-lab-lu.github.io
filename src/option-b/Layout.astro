@@ -5,6 +5,7 @@ import "./mining.css";
 import { optionPath } from "./paths";
 import { getEntry } from "astro:content";
 import Icon from "./Icon.astro";
+import LaurentianLogo from "../components/LaurentianLogo.astro";
 import { stripBase, withBase } from "../utils/withBase";
 
 interface Props {
@@ -47,11 +48,12 @@ const pageTitle = path === "/" ? labName + " | Laurentian University" : title + 
     <a class="skip-link" href="#content">Skip to content</a>
     <header class="site-header">
       <div class="wrap header-inner">
-        <a class="brand" href={optionPath("/")} title="SSM - Smart and Sustainable Mining Lab">
-          <span class="university">SSM Lab<br />Laurentian University</span>
-        </a>
-        <button class="menu-toggle" hidden aria-controls="primary" aria-expanded="false">
-          Menu <Icon name="menu" /><Icon name="close" />
+        <div class="brand">
+          <LaurentianLogo />
+          <a class="lab-name" href={optionPath("/")} title="SSM - Smart and Sustainable Mining Lab">SSM Lab</a>
+        </div>
+        <button class="menu-toggle" hidden aria-label="Menu" aria-controls="primary" aria-expanded="false">
+          <span>Menu</span><Icon name="menu" /><Icon name="close" />
         </button>
         <nav aria-label="Primary" id="primary">
           {nav.map(item => (

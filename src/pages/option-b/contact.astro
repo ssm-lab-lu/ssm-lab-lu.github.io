@@ -16,7 +16,7 @@ const email = "mailto:" + contactEmail;
   <div class="wrap section contact-layout">
     <section class="contact-info">
       {lead.data.photo && <img width="110" height="110" src={withBase(lead.data.photo)} alt={"Portrait of " + lead.data.name} />}
-      <p class="kicker">{lead.data.role}</p>
+      <p class="person-role">{lead.data.role}</p>
       <h2>{lead.data.name}</h2>
       <p>{lead.data.affiliation}</p>
       <address>

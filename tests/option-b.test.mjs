@@ -7,13 +7,18 @@ const root = resolve(import.meta.dirname, "../dist");
 const page = (path) => readFileSync(resolve(root, "." + path, "index.html"), "utf8");
 const routes = ["", "research", "people", "publications", "news", "achievements", "contact"];
 
-test("the original campus site and mining review have separate addresses and skip the lab logo", () => {
+test("both designs keep their own routes and display Laurentian's bilingual logo alongside the lab name", () => {
+  const logo = readFileSync(resolve(root, "../src/assets/laurentian-university.svg"), "utf8").trim();
   assert.match(page("/"), /class="tile tile-hero"/);
   assert.match(page("/option-b/"), /mine-panorama\.webp/);
   for (const slug of routes) {
     const original = page("/" + slug);
     const review = page("/option-b/" + slug);
     for (const html of [original, review]) {
+      const header = html.match(/<header class="site-header"[\s\S]*?<\/header>/)[0];
+      assert.match(header, /href="https:\/\/laurentian\.ca\/"[^>]*aria-label="Laurentian University \/ Université Laurentienne"/);
+      assert.ok(header.includes(logo), "Missing Laurentian SVG on " + slug);
+      assert.match(header, /SSM - Smart and Sustainable Mining Lab/);
       assert.doesNotMatch(html, /ssm-logo\.svg/);
       assert.doesNotMatch(html, /ssm-lab-logo\.svg/);
     }
@@ -21,6 +26,15 @@ test("the original campus site and mining review have separate addresses and ski
     assert.match(review, /name="robots" content="noindex/);
     assert.equal((review.match(/aria-current="page"/g) || []).length, 1);
   }
+});
+
+test("the BEV safety card links to the matching underground mining project", () => {
+  const card = page("/option-b/").match(/<a [^>]*href="\/option-b\/research\/#bev-thermal-prototype"[\s\S]*?<\/a>/)[0];
+  assert.match(card, /<h3>BEV safety/);
+  assert.match(card, /battery electric vehicles used in underground mines/);
+  const research = page("/option-b/research");
+  assert.match(research, /href="#bev-thermal-prototype">BEV safety<\/a>/);
+  assert.match(research, /<h2>Early warning of thermal runaway in underground mining BEVs<\/h2>/);
 });
 
 test("research pages list projects without photos beside the text", () => {
@@ -49,6 +63,14 @@ test("every internal Option B link stays in its own site and resolves to a page 
       const destination = page(target || path);
       if (hash) assert.ok(destination.includes('id="' + hash + '"'), path + " links to missing " + href);
     }
+  }
+});
+
+test("degree titles use the mixed-case role style on both People pages", () => {
+  for (const path of ["/people", "/option-b/people"]) {
+    const html = page(path);
+    assert.match(html, /<p class="person-role">MASc Researcher<\/p>/);
+    assert.match(html, /<p class="person-role">PhD Researcher<\/p>/);
   }
 });
 
