@@ -1,5 +1,5 @@
 ---
-name: Ahlam Maremi
+name: Dr. Ahlam Maremi
 role: Research Lead
 group: leads
 order: 3

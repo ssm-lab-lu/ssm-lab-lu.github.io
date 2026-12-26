@@ -1,5 +1,5 @@
 ---
-name: Eugene Ben-Awuah
+name: Dr. Eugene Ben-Awuah
 role: Research Lead
 group: leads
 order: 2
