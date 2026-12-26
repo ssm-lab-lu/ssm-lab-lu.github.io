@@ -2,7 +2,7 @@
 
 Review draft for the Laurentian University Smart and Sustainable Mining research team.
 
-This project is separate from the BEV research repository. Public launch waits for Prof. Ezzeddin Bakhtavar's review.
+This project is separate from the BEV research repository. The review draft is published at https://ssm-lab-lu.github.io/. A formal lab launch still waits for Prof. Ezzeddin Bakhtavar's review.
 
 The intended project folder is `/Users/athifshaffy/Documents/ssm-lab-website`. This build was prepared at `/home/ubuntu/ssm-lab-website`.
 
@@ -32,7 +32,7 @@ See [EDITOR.md](EDITOR.md). Claims and sources are listed in [CLAIMS.md](CLAIMS.
 
 The first shareable artifact is a review URL plus the claims checklist. A custom domain or `laurentian.ca` path waits for the lab and university IT.
 
-A temporary review URL was opened for this draft. It is not a public launch.
+The review draft is publicly reachable at https://ssm-lab-lu.github.io/. A custom domain waits for the lab and university IT.
 
 The GitHub repository is https://github.com/ssm-lab-lu/ssm-lab-lu.github.io. This draft is kept separate from `bev-research`.
 
